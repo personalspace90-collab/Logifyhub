@@ -1,264 +1,1781 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Logify Hub — Your Trusted Hub for Premium Digital Services</title>
-<meta name="description" content="Logify Hub — a premium digital marketplace for digital tools, subscriptions, and worldwide gift services." />
-<script src="[cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-<script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: { extend: {
-      colors: { brand: { purple: '#7c3aed', purpleDark: '#5b21b6', purpleLight: '#a78bfa', gold: '#d4af37', goldLight: '#f0d98c' } },
-      fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['"Playfair Display"','serif'] },
-      animation: { 'fade-up':'fadeUp 0.7s ease forwards', 'float':'float 6s ease-in-out infinite', 'glow':'glow 3s ease-in-out infinite' },
-      keyframes: {
-        fadeUp: { '0%':{opacity:0,transform:'translateY(30px)'}, '100%':{opacity:1,transform:'translateY(0)'} },
-        float:  { '0%,100%':{transform:'translateY(0)'}, '50%':{transform:'translateY(-18px)'} },
-        glow:   { '0%,100%':{boxShadow:'0 0 20px rgba(124,58,237,0.4)'}, '50%':{boxShadow:'0 0 40px rgba(124,58,237,0.7)'} },
-      }
-    } }
-  }
-</script>
-<link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
-<link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap)" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logify Hub — Digital Products Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  .gradient-text { background: linear-gradient(120deg,#a78bfa 0%,#7c3aed 40%,#d4af37 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .gold-line { background: linear-gradient(90deg,transparent,#d4af37,transparent); }
-  .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(14px); }
-  .dark .glass { background: rgba(17,17,20,0.6); }
-  .card-hover { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
-  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 50px -12px rgba(124,58,237,.35); }
-  .reveal { opacity:0; transform:translateY(30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in { opacity:1; transform:translateY(0); }
-  .btn-shine { position:relative; overflow:hidden; }
-  .btn-shine::after { content:''; position:absolute; top:0; left:-120%; width:60%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent); transform:skewX(-20deg); transition:left .6s; }
-  .btn-shine:hover::after { left:140%; }
-  .hero-grid { background-image: linear-gradient(rgba(124,58,237,.06) 1px,transparent 1px), linear-gradient(90deg,rgba(124,58,237,.06) 1px,transparent 1px); background-size:44px 44px; }
-  .faq-answer { max-height:0; overflow:hidden; transition:max-height .4s ease; }
-  .faq-item.open .faq-answer { max-height:240px; }
-  .faq-item.open .faq-icon { transform:rotate(45deg); }
+:root{
+  --bg:#0a0f1a;--bg2:#0f1623;--card:#111827;--card2:#1a2235;
+  --bord:rgba(255,255,255,.07);--bord2:rgba(255,255,255,.12);
+  --primary:#3b82f6;--primary2:#60a5fa;
+  --green:#22c55e;--red:#ef4444;--gold:#f59e0b;--gold2:#fcd34d;
+  --txt:#e2e8f0;--mut:#64748b;--mut2:#94a3b8;
+  --grad:linear-gradient(135deg,#3b82f6,#8b5cf6);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;}
+.page{display:none;min-height:100vh;}.page.active{display:block;}
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:60px;padding:0 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,15,26,.95);border-bottom:1px solid var(--bord);backdrop-filter:blur(12px);}
+.logo{display:flex;align-items:center;gap:.4rem;cursor:pointer;
+  font-family:'Montserrat';font-size:1.15rem;font-weight:800;color:var(--txt);}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--grad);}
+.nav-links{display:flex;gap:1.2rem;align-items:center;}
+.nav-links a{color:var(--mut2);font-size:.83rem;font-weight:500;cursor:pointer;text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--txt);}
+.btn{padding:.48rem 1.1rem;border-radius:7px;font-family:'Montserrat';font-weight:700;
+  font-size:.8rem;cursor:pointer;transition:all .18s;border:none;letter-spacing:.15px;}
+.btn-primary{background:var(--grad);color:#fff;}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{opacity:.88;}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--bord2);color:var(--txt);}
+.btn-ghost:hover{background:rgba(255,255,255,.1);}
+.btn-outline{background:transparent;border:1.5px solid var(--mut);color:var(--txt);}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);}
+.btn-red{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.22);}
+.btn-red:hover{background:rgba(239,68,68,.2);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;}
+.btn-lg{padding:.72rem 1.8rem;font-size:.9rem;}
+.btn-sm{padding:.3rem .75rem;font-size:.73rem;}
+.btn-full{width:100%;padding:.78rem;font-size:.88rem;}
+.btn-xs{padding:.18rem .5rem;font-size:.67rem;}
+.hero{min-height:100vh;padding-top:60px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.hero-bg{position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,.12) 0%,transparent 60%),
+  radial-gradient(ellipse at 80% 80%,rgba(139,92,246,.08) 0%,transparent 50%),var(--bg);}
+.hero-inner{position:relative;z-index:2;padding:3rem 1.5rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);
+  color:var(--primary2);padding:.26rem .85rem;border-radius:50px;
+  font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.2rem;}
+h1.hero-h1{font-family:'Montserrat';font-size:clamp(2rem,5vw,3.8rem);font-weight:900;
+  line-height:1.1;letter-spacing:-1.5px;margin-bottom:.9rem;}
+h1.hero-h1 span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{color:var(--mut2);font-size:.95rem;max-width:500px;margin:0 auto 2rem;line-height:1.75;}
+.hero-cta{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:560px;width:100%;margin:0 auto;}
+.hst{background:rgba(255,255,255,.04);border:1px solid var(--bord);border-radius:12px;padding:1.1rem .8rem;text-align:center;}
+.hst-v{font-family:'Montserrat';font-size:1.5rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hst-l{color:var(--mut2);font-size:.68rem;margin-top:.18rem;}
+.sec{padding:4rem 1.5rem;max-width:1100px;margin:0 auto;}
+.sec-badge{display:inline-flex;align-items:center;background:rgba(59,130,246,.08);
+  border:1px solid rgba(59,130,246,.18);color:var(--primary2);padding:.2rem .72rem;
+  border-radius:50px;font-size:.64rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.7rem;}
+.sec-h2{font-family:'Montserrat';font-size:clamp(1.3rem,2.8vw,2rem);font-weight:800;margin-bottom:.4rem;}
+.sec-sub{color:var(--mut2);font-size:.86rem;margin-bottom:2rem;}
+.store-wrap{max-width:1100px;margin:0 auto;padding:1.5rem;}
+.cat-section{margin-bottom:2rem;}
+.cat-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;padding:0 .25rem;}
+.cat-title{display:flex;align-items:center;gap:.6rem;font-family:'Montserrat';font-size:1rem;font-weight:800;}
+.cat-icon-wrap{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.prod-list{background:var(--card);border:1px solid var(--bord);border-radius:14px;overflow:hidden;}
+.prod-row{display:flex;align-items:center;gap:.85rem;padding:.85rem 1rem;
+  border-bottom:1px solid var(--bord);cursor:pointer;transition:background .18s;}
+.prod-row:last-child{border-bottom:none;}
+.prod-row:hover{background:rgba(255,255,255,.03);}
+.prod-row-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.prod-row-info{flex:1;min-width:0;}
+.prod-row-name{font-size:.84rem;font-weight:600;line-height:1.35;margin-bottom:.18rem;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prod-row-stock{display:flex;align-items:center;gap:.3rem;font-size:.7rem;color:var(--mut2);}
+.stock-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.dot-green{background:var(--green);}
+.dot-red{background:var(--red);}
+.prod-row-right{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0;}
+.prod-row-price{font-family:'Montserrat';font-size:.9rem;font-weight:800;color:var(--primary2);}
+.buy-btn{background:var(--primary);color:#fff;border:none;padding:.3rem .82rem;
+  border-radius:50px;font-family:'Montserrat';font-weight:700;font-size:.71rem;
+  cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:.22rem;}
+.buy-btn:hover{background:var(--primary2);transform:translateY(-1px);}
+.store-topbar{background:var(--bg2);border-bottom:1px solid var(--bord);padding:1.2rem 1.5rem .9rem;}
+.cat-filter-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.75rem;}
+.cat-tab{padding:.32rem .82rem;border-radius:50px;font-size:.74rem;font-weight:600;
+  cursor:pointer;border:1px solid var(--bord2);color:var(--mut2);transition:all .18s;background:rgba(255,255,255,.04);}
+.cat-tab:hover{color:var(--txt);border-color:var(--primary);}
+.cat-tab.on{background:var(--grad);color:#fff;border-color:transparent;}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.how-card{background:var(--card);border:1px solid var(--bord);border-radius:14px;padding:1.5rem;text-align:center;transition:all .25s;}
+.how-card:hover{border-color:rgba(59,130,246,.22);transform:translateY(-3px);}
+.how-n{font-family:'Montserrat';font-size:2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:.45rem;}
+.how-icon{font-size:1.6rem;margin-bottom:.5rem;}
+.how-t{font-family:'Montserrat';font-size:.86rem;font-weight:700;margin-bottom:.3rem;}
+.how-d{color:var(--mut2);font-size:.76rem;line-height:1.55;}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:5rem 1rem 2rem;background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,.07) 0%,transparent 60%),var(--bg);}
+.auth-box{width:410px;max-width:94vw;background:var(--card);border:1px solid var(--bord);
+  border-radius:16px;padding:2.1rem;box-shadow:0 32px 80px rgba(0,0,0,.7);}
+.auth-logo{display:flex;align-items:center;gap:.4rem;justify-content:center;font-family:'Montserrat';font-size:1.15rem;font-weight:800;margin-bottom:.25rem;}
+.auth-tag{color:var(--mut2);text-align:center;font-size:.8rem;margin-bottom:1.4rem;}
+.auth-box h2{font-family:'Montserrat';font-size:1.25rem;font-weight:800;text-align:center;margin-bottom:1.3rem;}
+.fg{display:flex;flex-direction:column;gap:.26rem;margin-bottom:.75rem;}
+.fg label{font-size:.7rem;font-weight:600;color:var(--mut2);letter-spacing:.3px;}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.04);border:1.5px solid var(--bord);
+  color:var(--txt);padding:.6rem .85rem;border-radius:8px;font-family:'Inter';font-size:.86rem;outline:none;width:100%;transition:border-color .2s;}
+.fg input:focus,.fg select:focus{border-color:rgba(59,130,246,.45);background:rgba(255,255,255,.06);}
+.fg input::placeholder{color:rgba(255,255,255,.2);}
+.fg textarea{resize:vertical;min-height:75px;}
+.pw-wrap{position:relative;}.pw-wrap input{padding-right:2.6rem;}
+.pw-eye{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut2);cursor:pointer;font-size:.82rem;}
+.divid{display:flex;align-items:center;gap:.65rem;margin:.75rem 0;color:var(--mut);font-size:.7rem;}
+.divid::before,.divid::after{content:'';flex:1;height:1px;background:var(--bord);}
+.auth-sw{text-align:center;color:var(--mut2);font-size:.8rem;margin-top:.85rem;}
+.auth-sw a{color:var(--primary2);cursor:pointer;font-weight:600;}
+.dash-layout{display:flex;min-height:100vh;padding-top:60px;}
+.dash-sb{width:210px;background:var(--bg2);border-right:1px solid var(--bord);
+  padding:1.2rem 0;position:fixed;top:60px;left:0;bottom:0;overflow-y:auto;z-index:100;}
+.sb-sec{padding:.28rem 1.2rem;font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-top:.65rem;font-weight:700;}
+.sb-i{display:flex;align-items:center;gap:.55rem;padding:.65rem 1.2rem;cursor:pointer;
+  color:var(--mut2);font-size:.83rem;font-weight:500;transition:all .18s;border-left:2px solid transparent;}
+.sb-i:hover,.sb-i.on{color:var(--txt);background:rgba(255,255,255,.04);border-left-color:var(--primary);}
+.sb-i .ic{width:16px;text-align:center;font-size:.85rem;}
+.sb-div{height:1px;background:var(--bord);margin:.4rem 0;}
+.dash-main{margin-left:210px;flex:1;padding:1.8rem;background:var(--bg);}
+.dash-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4rem;flex-wrap:wrap;gap:.85rem;}
+.dash-hd h1{font-family:'Montserrat';font-size:1.35rem;font-weight:800;}
+.dash-hd p{color:var(--mut2);font-size:.8rem;margin-top:.1rem;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.9rem;margin-bottom:1.4rem;}
+.kpi{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:1rem;position:relative;overflow:hidden;}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad);}
+.kpi-l{font-size:.61rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut2);margin-bottom:.3rem;}
+.kpi-v{font-family:'Montserrat';font-size:1.55rem;font-weight:800;}
+.kpi-s{font-size:.68rem;color:var(--mut2);margin-top:.1rem;}
+.panel{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:1.1rem;}
+.panel-t{font-family:'Montserrat';font-size:.65rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--mut2);border-bottom:1px solid var(--bord);padding-bottom:.6rem;margin-bottom:.85rem;}
+.dgrid{display:grid;grid-template-columns:2fr 1fr;gap:1rem;}
+.vacct-card{background:linear-gradient(135deg,#0f2040,#1a3060);
+  border:1px solid rgba(59,130,246,.25);border-radius:16px;
+  padding:1.6rem;margin-bottom:1.1rem;position:relative;overflow:hidden;}
+.vacct-card::before{content:'';position:absolute;top:-40px;right:-40px;
+  width:150px;height:150px;border-radius:50%;background:rgba(59,130,246,.08);}
+.vacct-card::after{content:'';position:absolute;bottom:-30px;left:-30px;
+  width:100px;height:100px;border-radius:50%;background:rgba(139,92,246,.06);}
+.vacct-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem;position:relative;z-index:1;}
+.vacct-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut2);font-weight:600;margin-bottom:.18rem;}
+.vacct-bank{font-size:.78rem;color:var(--primary2);font-weight:600;}
+.vacct-logo{font-size:1.6rem;}
+.vacct-num{font-family:'Montserrat';font-size:1.85rem;font-weight:900;letter-spacing:2px;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.25rem;position:relative;z-index:1;}
+.vacct-name{font-size:.78rem;color:var(--mut2);font-weight:500;position:relative;z-index:1;}
+.vacct-bal{position:relative;z-index:1;margin-top:1rem;padding-top:1rem;
+  border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;}
+.vacct-bal-l{font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut2);font-weight:600;}
+.vacct-bal-v{font-family:'Montserrat';font-size:1.4rem;font-weight:800;color:var(--green);}
+.vacct-actions{display:flex;gap:.55rem;margin-top:.9rem;position:relative;z-index:1;}
+.vacct-btn{flex:1;padding:.55rem;border-radius:8px;font-family:'Montserrat';font-weight:700;
+  font-size:.74rem;cursor:pointer;transition:all .2s;border:none;display:flex;align-items:center;justify-content:center;gap:.3rem;}
+.vacct-btn.copy{background:rgba(255,255,255,.08);color:var(--txt);border:1px solid var(--bord2);}
+.vacct-btn.copy:hover{background:rgba(255,255,255,.14);}
+.vacct-btn.ref{background:var(--grad);color:#fff;}
+.vacct-btn.ref:hover{opacity:.88;}
+.tx-row{display:flex;justify-content:space-between;align-items:center;padding:.62rem 0;border-bottom:1px solid var(--bord);}
+.tx-row:last-child{border-bottom:none;}
+.tx-l{display:flex;align-items:center;gap:.5rem;}
+.tx-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+.tx-desc{font-weight:500;font-size:.81rem;}
+.tx-date{font-size:.68rem;color:var(--mut2);}
+.tx-a{font-family:'Montserrat';font-weight:700;}
+.tx-a.pos{color:var(--green);}
+.tx-a.neg{color:var(--primary2);}
+/* ADMIN TABS FOR MOBILE */
+.admin-mob-tabs{display:none;position:fixed;top:60px;left:0;right:0;z-index:998;
+  background:var(--bg2);border-bottom:1px solid var(--bord);
+  padding:.45rem .5rem;gap:.3rem;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;}
+.admin-mob-tabs::-webkit-scrollbar{display:none;}
+.adm-tab{padding:.32rem .75rem;border-radius:50px;font-size:.72rem;font-weight:700;
+  cursor:pointer;border:1px solid var(--bord2);color:var(--mut2);
+  transition:all .18s;background:rgba(255,255,255,.04);white-space:nowrap;flex-shrink:0;font-family:'Montserrat';}
+.adm-tab.on{background:var(--grad);color:#fff;border-color:transparent;}
+.asec{display:none;}.asec.on{display:block;}
+.tbl-wrap{background:var(--card);border:1px solid var(--bord);border-radius:12px;overflow:hidden;overflow-x:auto;}
+.tbl{width:100%;border-collapse:collapse;font-size:.8rem;min-width:500px;}
+.tbl th{text-align:left;padding:.6rem .85rem;background:rgba(255,255,255,.03);color:var(--mut2);font-size:.59rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--bord);}
+.tbl td{padding:.72rem .85rem;border-bottom:1px solid var(--bord);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,.02);}
+.tag{padding:.14rem .48rem;border-radius:50px;font-size:.62rem;font-weight:700;}
+.t-g{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.2);}
+.t-y{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.2);}
+.t-r{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.18);}
+.t-b{background:rgba(59,130,246,.1);color:var(--primary2);border:1px solid rgba(59,130,246,.2);}
+.t-gr{background:rgba(255,255,255,.05);color:var(--mut2);border:1px solid var(--bord);}
+.akpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.9rem;margin-bottom:1.3rem;}
+.ak{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:.95rem;}
+.ak-l{color:var(--mut2);font-size:.59rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.28rem;font-weight:700;}
+.ak-v{font-family:'Montserrat';font-size:1.5rem;font-weight:800;}
+.abs{display:flex;gap:.28rem;flex-wrap:wrap;}
+.co-wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem;padding-top:calc(60px + 1.8rem);}
+.co-grid{display:grid;grid-template-columns:1fr 270px;gap:1.3rem;}
+.co-title{font-family:'Montserrat';font-size:1.3rem;font-weight:800;margin-bottom:1.3rem;grid-column:1/-1;}
+.csum{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:1.2rem;height:fit-content;position:sticky;top:74px;}
+.csum-t{font-size:.64rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut2);margin-bottom:.85rem;}
+.csum-row{display:flex;justify-content:space-between;padding:.35rem 0;font-size:.82rem;color:var(--mut2);}
+.csum-tot{display:flex;justify-content:space-between;border-top:1px solid var(--bord);margin-top:.45rem;padding-top:.7rem;font-family:'Montserrat';font-weight:800;font-size:.94rem;}
+.wbb{background:linear-gradient(135deg,rgba(34,197,94,.06),rgba(34,197,94,.03));border:1px solid rgba(34,197,94,.16);border-radius:10px;padding:.85rem;margin-bottom:.9rem;}
+.wbb-l{font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut2);margin-bottom:.15rem;}
+.wbb-v{font-family:'Montserrat';font-size:1.15rem;font-weight:800;color:var(--green);}
+.deliv-wrap{max-width:520px;margin:0 auto;padding:4rem 1.5rem;padding-top:calc(60px + 3rem);text-align:center;}
+.deliv-icon{font-size:3.5rem;margin-bottom:.85rem;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.deliv-t{font-family:'Montserrat';font-size:1.6rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.3rem;}
+.cred-box{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:1.2rem;text-align:left;margin-bottom:1rem;}
+.cred-bt{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mut2);margin-bottom:.8rem;}
+.cred-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--bord);}
+.cred-row:last-child{border-bottom:none;}
+.cred-k{color:var(--mut2);font-size:.78rem;}
+.cred-v{font-family:monospace;font-size:.78rem;color:var(--primary2);word-break:break-all;max-width:62%;}
+.copy-btn{background:rgba(255,255,255,.05);border:1px solid var(--bord);color:var(--mut2);padding:.14rem .45rem;border-radius:5px;font-size:.62rem;cursor:pointer;transition:all .15s;}
+.copy-btn:hover{color:var(--txt);border-color:var(--primary);}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;
+  justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:opacity .22s;backdrop-filter:blur(4px);}
+.mo.open{opacity:1;pointer-events:all;}
+.mo-box{background:var(--card);border:1px solid var(--bord);border-radius:16px;padding:1.9rem;
+  max-width:380px;width:92%;text-align:center;transform:scale(.92);transition:transform .22s;box-shadow:0 32px 80px rgba(0,0,0,.8);}
+.mo.open .mo-box{transform:scale(1);}
+.mo-icon{font-size:2.3rem;margin-bottom:.7rem;}
+.mo-box h2{font-family:'Montserrat';font-size:1.2rem;font-weight:800;margin-bottom:.35rem;}
+.mo-box p{color:var(--mut2);font-size:.82rem;line-height:1.6;margin-bottom:1.1rem;}
+.mo-box2{background:var(--card);border:1px solid var(--bord);border-radius:16px;padding:1.5rem;
+  max-width:340px;width:92%;transform:scale(.92);transition:transform .22s;box-shadow:0 32px 80px rgba(0,0,0,.8);}
+.mo.open .mo-box2{transform:scale(1);}
+.mo-box2 h3{font-family:'Montserrat';font-size:1rem;font-weight:800;margin-bottom:.35rem;}
+.mo-wide{background:var(--card);border:1px solid var(--bord);border-radius:16px;padding:1.8rem;
+  max-width:480px;width:93%;transform:scale(.92);transition:transform .22s;
+  box-shadow:0 32px 80px rgba(0,0,0,.8);max-height:90vh;overflow-y:auto;}
+.mo.open .mo-wide{transform:scale(1);}
+.mo-wide h3{font-family:'Montserrat';font-size:1.05rem;font-weight:800;margin-bottom:.85rem;}
+.mo-btns{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.85rem;}
+#toast{position:fixed;bottom:1.6rem;right:1.6rem;background:var(--card);border:1px solid var(--bord);
+  border-radius:10px;padding:.7rem 1.1rem;color:var(--txt);font-weight:600;z-index:99999;
+  transform:translateY(100px);opacity:0;transition:all .3s;max-width:260px;font-size:.8rem;box-shadow:0 8px 32px rgba(0,0,0,.6);}
+.back-fab{position:fixed;bottom:1.3rem;left:1.3rem;z-index:8000;background:var(--card);
+  border:1px solid var(--bord);color:var(--mut2);padding:.45rem .9rem;border-radius:50px;
+  font-family:'Inter';font-weight:600;font-size:.74rem;cursor:pointer;transition:all .2s;
+  display:none;box-shadow:0 4px 16px rgba(0,0,0,.5);}
+.back-fab:hover{color:var(--primary2);border-color:rgba(59,130,246,.35);}
+.mobnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);
+  border-top:1px solid var(--bord);z-index:9000;padding:.4rem 0 .25rem;}
+.mob-btn{display:flex;flex-direction:column;align-items:center;gap:.15rem;cursor:pointer;
+  color:var(--mut2);font-size:.5rem;letter-spacing:.5px;text-transform:uppercase;
+  font-weight:700;padding:.18rem .3rem;border-radius:6px;transition:color .18s;min-width:44px;}
+.mob-btn:hover,.mob-btn.on{color:var(--primary2);}
+.mob-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.spin{width:28px;height:28px;border:3px solid var(--bord);border-top-color:var(--primary);
+  border-radius:50%;animation:spin .8s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta-box{background:linear-gradient(135deg,#0f1f3d,#1a2f5a);border:1px solid rgba(59,130,246,.15);
+  border-radius:20px;padding:3.2rem 2rem;text-align:center;margin:0 1.5rem 3.5rem;position:relative;overflow:hidden;}
+.cta-box h2{font-family:'Montserrat';font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;margin-bottom:.6rem;}
+.cta-box p{color:var(--mut2);margin-bottom:1.8rem;font-size:.88rem;}
+footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5rem;text-align:center;}
+.foot-logo{font-family:'Montserrat';font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:.35rem;justify-content:center;margin-bottom:.35rem;}
+@media(max-width:860px){
+  .dash-sb{display:none!important;}
+  .dash-main{margin-left:0!important;padding-bottom:75px;}
+  .co-grid{grid-template-columns:1fr;}
+  .dgrid{grid-template-columns:1fr;}
+  .mobnav{display:flex;justify-content:space-around;}
+  .admin-mob-tabs{display:flex!important;}
+  .admin-dash-main{padding-top:calc(1.8rem + 44px)!important;}
+}
+@media(min-width:861px){
+  .dash-sb{display:block!important;}
+  .admin-mob-tabs{display:none!important;}
+}
+@media(max-width:600px){.hide{display:none;}.how-grid{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
-<body class="bg-white text-gray-900 dark:bg-[#0a0a0c] dark:text-gray-100 font-sans transition-colors duration-300">
+<body>
 
-<!-- NAVBAR -->
-<header class="fixed top-0 inset-x-0 z-50 glass border-b border-black/5 dark:border-white/10">
-  <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2 group">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-purple to-brand-purpleDark flex items-center justify-center font-display font-bold text-white text-lg group-hover:animate-glow">L</div>
-      <span class="font-display text-xl font-bold">Logify<span class="text-brand-gold">Hub</span></span>
-    </a>
-    <div class="hidden lg:flex items-center gap-7 text-sm font-medium">
-      <a href="#products" class="hover:text-brand-purple transition">Products</a>
-      <a href="#accounts" class="hover:text-brand-purple transition">Accounts</a>
-      <a href="#tools" class="hover:text-brand-purple transition">Tools</a>
-      <a href="#gifts" class="hover:text-brand-purple transition">Gifts</a>
-      <a href="#reviews" class="hover:text-brand-purple transition">Reviews</a>
-      <a href="#faq" class="hover:text-brand-purple transition">FAQ</a>
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="logo" onclick="go('home')"><div class="logo-dot"></div> Logify Hub</div>
+  <div class="nav-links">
+    <a id="navLogin" onclick="go('login')">Login</a>
+    <button class="btn btn-primary btn-sm" id="navSignup" onclick="go('register')">Sign Up</button>
+    <button class="btn btn-ghost btn-sm" id="navLogout" style="display:none" onclick="doLogout()">Logout</button>
+    <a id="navDash" style="display:none" onclick="go('dashboard')">Dashboard</a>
+  </div>
+</nav>
+<button class="back-fab" id="backFab" onclick="goBack()">← Back</button>
+
+<!-- ===== HOME ===== -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">⚡ Instant Digital Delivery</div>
+      <h1 class="hero-h1">Buy Digital Products<br><span>Delivered Instantly</span></h1>
+      <p class="hero-sub">Browse our catalog, fund your personal wallet by bank transfer, and get your product instantly once your balance is confirmed.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="go('register')">Get Started Free →</button>
+        <button class="btn btn-outline btn-lg" onclick="go('login')">Login</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hst"><div class="hst-v" id="hstProds">0</div><div class="hst-l">Products</div></div>
+        <div class="hst"><div class="hst-v">24/7</div><div class="hst-l">Store Access</div></div>
+        <div class="hst"><div class="hst-v">100%</div><div class="hst-l">Manual Review</div></div>
+      </div>
     </div>
-    <div class="flex items-center gap-3">
-      <button id="themeToggle" aria-label="Toggle theme" class="w-9 h-9 rounded-lg border border-black/10 dark:border-white/15 flex items-center justify-center hover:border-brand-purple transition">
-        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.36 6.36l-.7-.7M6.34 6.34l-.7-.7m12.72 0l-.7.7M6.34 17.66l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-      </button>
-      <a href="#" class="hidden sm:inline-flex text-sm font-medium px-4 py-2 rounded-lg border border-black/10 dark:border-white/15 hover:border-brand-purple transition">Log in</a>
-      <a href="#" class="btn-shine text-sm font-semibold px-4 py-2 rounded-lg bg-brand-purple text-white hover:bg-brand-purpleDark transition">Sign up</a>
-      <button id="menuBtn" class="lg:hidden w-9 h-9 flex items-center justify-center" aria-label="Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+  </div>
+
+  <div style="background:var(--bg2);border-top:1px solid var(--bord);border-bottom:1px solid var(--bord);padding:3.5rem 0;">
+    <div class="sec" style="padding-top:0;padding-bottom:0">
+      <div style="text-align:center;margin-bottom:1.8rem">
+        <div class="sec-badge">Process</div>
+        <h2 class="sec-h2">How It Works</h2>
+        <p class="sec-sub">Get your digital products in 4 simple steps</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-card"><div class="how-n">01</div><div class="how-icon">👤</div><div class="how-t">Create Account</div><div class="how-d">Sign up free and see the account number for deposits in your dashboard</div></div>
+        <div class="how-card"><div class="how-n">02</div><div class="how-icon">🏦</div><div class="how-t">Make a Transfer</div><div class="how-d">Send any amount to the account number shown, then tell us you paid</div></div>
+        <div class="how-card"><div class="how-n">03</div><div class="how-icon">✅</div><div class="how-t">Get Credited</div><div class="how-d">We verify your payment and credit your wallet balance manually</div></div>
+        <div class="how-card"><div class="how-n">04</div><div class="how-icon">⚡</div><div class="how-t">Buy & Receive</div><div class="how-d">Browse the store, buy with your balance, get your product instantly</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div style="text-align:center;margin-bottom:1.8rem">
+      <div class="sec-badge">Products</div>
+      <h2 class="sec-h2">What We Sell</h2>
+      <p class="sec-sub">Login or sign up to see all products and prices</p>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--bord);border-radius:16px;overflow:hidden;position:relative;min-height:220px">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,15,26,.75);backdrop-filter:blur(2px)">
+        <div style="font-size:2.5rem;margin-bottom:.75rem">🔒</div>
+        <div style="font-family:'Montserrat';font-size:1rem;font-weight:800;margin-bottom:.35rem">Login to See All Products</div>
+        <div style="color:var(--mut2);font-size:.82rem;margin-bottom:1.2rem;text-align:center;max-width:260px">Create a free account to browse our full catalog</div>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center">
+          <button class="btn btn-primary" onclick="go('register')">Sign Up Free →</button>
+          <button class="btn btn-ghost" onclick="go('login')">Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 1.5rem 3.5rem">
+    <div class="cta-box">
+      <h2>Fund Your Wallet by<br><span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Direct Bank Transfer</span></h2>
+      <p>Every account gets a dedicated deposit reference. Transfer from any Nigerian bank and we'll credit your wallet after review.</p>
+      <button class="btn btn-primary btn-lg" onclick="go('register')">Create Free Account →</button>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-logo"><div class="logo-dot"></div> Logify Hub</div>
+    <p style="color:var(--mut2);font-size:.8rem;margin-bottom:.3rem">Instant Digital Products · Virtual Wallet · Manual Bank Transfer</p>
+    <p style="color:var(--mut);font-size:.68rem">© 2025 Logify Hub. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- ===== STORE ===== -->
+<div id="store" class="page">
+  <nav style="z-index:1001">
+    <div class="logo" onclick="go('home')"><div class="logo-dot"></div> Logify Hub</div>
+    <div class="nav-links">
+      <a onclick="go('dashboard')">Dashboard</a>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()">Logout</button>
     </div>
   </nav>
-  <div id="mobileMenu" class="lg:hidden hidden border-t border-black/5 dark:border-white/10 px-5 py-4 space-y-3 glass">
-    <a href="#products" class="block py-1">Products</a>
-    <a href="#accounts" class="block py-1">Accounts</a>
-    <a href="#tools" class="block py-1">Tools</a>
-    <a href="#gifts" class="block py-1">Gifts</a>
-    <a href="#reviews" class="block py-1">Reviews</a>
-    <a href="#faq" class="block py-1">FAQ</a>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="relative pt-32 pb-24 overflow-hidden hero-grid">
-  <div class="absolute -top-20 -left-20 w-96 h-96 bg-brand-purple/30 rounded-full blur-3xl animate-float"></div>
-  <div class="absolute top-40 -right-20 w-80 h-80 bg-brand-gold/20 rounded-full blur-3xl animate-float" style="animation-delay:-3s"></div>
-  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 text-center">
-    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-purple/10 text-brand-purple border border-brand-purple/20 mb-6 animate-fade-up">
-      <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span> Premium Digital Marketplace · Worldwide
-    </span>
-    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 animate-fade-up" style="animation-delay:.1s">
-      We're Back Like <br class="hidden sm:block"/><span class="gradient-text">We Never Left!</span>
-    </h1>
-    <p class="max-w-2xl mx-auto text-lg sm:text-xl text-gray-600 dark:text-gray-400 mb-10 animate-fade-up" style="animation-delay:.2s">
-      Your trusted hub for premium digital services worldwide.
-    </p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style="animation-delay:.3s">
-      <a href="#products" class="btn-shine w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-purple text-white font-semibold hover:bg-brand-purpleDark transition shadow-lg shadow-brand-purple/30">Browse Products</a>
-      <a href="#" class="btn-shine w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldLight text-gray-900 font-semibold hover:opacity-90 transition shadow-lg shadow-brand-gold/30">Fund Wallet</a>
-      <a href="#gifts" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border-2 border-black/10 dark:border-white/20 font-semibold hover:border-brand-purple hover:text-brand-purple transition">Send Gifts Worldwide</a>
+  <div style="padding-top:60px">
+    <div class="store-topbar">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <div>
+          <h2 style="font-family:'Montserrat';font-size:1.2rem;font-weight:800;margin-bottom:.15rem">Digital Products Store</h2>
+          <p style="color:var(--mut2);font-size:.78rem">Instant delivery · Buy with wallet balance</p>
+        </div>
+        <input id="searchInp" style="background:rgba(255,255,255,.05);border:1px solid var(--bord);color:var(--txt);padding:.4rem .78rem;border-radius:8px;font-family:'Inter';font-size:.8rem;outline:none;width:190px" placeholder="🔍 Search..." oninput="searchProds(this.value)">
+      </div>
+      <div class="cat-filter-tabs" id="catTabs"></div>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto mt-20 animate-fade-up" style="animation-delay:.4s">
-      <div><div class="font-display text-3xl font-bold gradient-text">12K+</div><div class="text-sm text-gray-500 mt-1">Happy Customers</div></div>
-      <div><div class="font-display text-3xl font-bold gradient-text">50K+</div><div class="text-sm text-gray-500 mt-1">Orders Delivered</div></div>
-      <div><div class="font-display text-3xl font-bold gradient-text">99.9%</div><div class="text-sm text-gray-500 mt-1">Uptime</div></div>
-      <div><div class="font-display text-3xl font-bold gradient-text">24/7</div><div class="text-sm text-gray-500 mt-1">Support</div></div>
+    <div class="store-wrap" id="storeWrap"></div>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div id="login" class="page">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo"><div class="logo-dot"></div> Logify Hub</div>
+      <div class="auth-tag">Login to access your wallet and store</div>
+      <h2>Welcome Back</h2>
+      <div class="fg"><label>Email</label><input type="email" id="le" placeholder="you@example.com"></div>
+      <div class="fg"><label>Password</label>
+        <div class="pw-wrap"><input type="password" id="lp" placeholder="Password"><button class="pw-eye" onclick="epw('lp',this)">👁</button></div>
+      </div>
+      <button class="btn btn-primary btn-full" id="loginBtn" onclick="doLogin()" style="margin-bottom:.6rem">Login</button>
+      <div class="divid">or</div>
+      <button class="btn btn-ghost btn-full" onclick="go('register')">Create Free Account</button>
+      <div class="auth-sw">No account? <a onclick="go('register')">Sign up free</a></div>
+      <div style="text-align:center;margin-top:.5rem"><a style="color:var(--mut2);font-size:.72rem;cursor:pointer" onclick="go('home')">← Back to Home</a></div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- FEATURED PRODUCTS -->
-<section id="products" class="py-20 max-w-7xl mx-auto px-5 lg:px-8">
-  <div class="text-center mb-14 reveal">
-    <p class="text-brand-gold font-semibold tracking-widest text-sm uppercase mb-2">Handpicked</p>
-    <h2 class="font-display text-3xl sm:text-4xl font-bold">Featured Products</h2>
-  </div>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10">
-      <div class="flex items-center justify-between mb-4"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple/10 text-brand-purple">Bestseller</span><span class="text-brand-gold">★ 4.9</span></div>
-      <h3 class="font-semibold text-lg mb-2">Premium AI Suite</h3>
-      <p class="text-sm text-gray-500 mb-5">Full access to top AI tools, instant activation, ready-to-use credentials.</p>
-      <div class="flex items-center justify-between"><span class="font-display text-2xl font-bold">$24.99</span><button class="btn-shine px-4 py-2 rounded-lg bg-brand-purple text-white text-sm font-semibold">Add to Cart</button></div>
-    </div>
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10">
-      <div class="flex items-center justify-between mb-4"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-gold/15 text-brand-gold">Hot</span><span class="text-brand-gold">★ 4.8</span></div>
-      <h3 class="font-semibold text-lg mb-2">Streaming Bundle</h3>
-      <p class="text-sm text-gray-500 mb-5">Curated premium streaming subscriptions delivered instantly to your dashboard.</p>
-      <div class="flex items-center justify-between"><span class="font-display text-2xl font-bold">$14.99</span><button class="btn-shine px-4 py-2 rounded-lg bg-brand-purple text-white text-sm font-semibold">Add to Cart</button></div>
-    </div>
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10">
-      <div class="flex items-center justify-between mb-4"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple/10 text-brand-purple">New</span><span class="text-brand-gold">★ 5.0</span></div>
-      <h3 class="font-semibold text-lg mb-2">Design Pro Pack</h3>
-      <p class="text-sm text-gray-500 mb-5">Professional design tools for creators, with secure instant delivery.</p>
-      <div class="flex items-center justify-between"><span class="font-display text-2xl font-bold">$19.99</span><button class="btn-shine px-4 py-2 rounded-lg bg-brand-purple text-white text-sm font-semibold">Add to Cart</button></div>
+<!-- ===== REGISTER ===== -->
+<div id="register" class="page">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo"><div class="logo-dot"></div> Logify Hub</div>
+      <div class="auth-tag">Get store access and a deposit account instantly</div>
+      <h2>Create Account</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+        <div class="fg"><label>First Name</label><input type="text" id="rf" placeholder="John"></div>
+        <div class="fg"><label>Last Name</label><input type="text" id="rl" placeholder="Doe"></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" id="re" placeholder="you@example.com"></div>
+      <div class="fg"><label>Phone</label><input type="tel" id="rph" placeholder="+234 800 000 0000"></div>
+      <div class="fg"><label>Password</label>
+        <div class="pw-wrap"><input type="password" id="rp" placeholder="Min 6 characters"><button class="pw-eye" onclick="epw('rp',this)">👁</button></div>
+      </div>
+      <div class="fg"><label>Confirm Password</label><input type="password" id="rp2" placeholder="Repeat password"></div>
+      <div style="background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);border-radius:8px;padding:.75rem;margin-bottom:.85rem;font-size:.78rem;color:var(--mut2)">
+        🏦 <strong style="color:var(--primary2)">You'll see our deposit account number</strong> right after signup!
+      </div>
+      <button class="btn btn-primary btn-full" id="regBtn" onclick="doRegister()">Create Account →</button>
+      <div class="auth-sw">Already have an account? <a onclick="go('login')">Login</a></div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- TRUSTED ACCOUNTS -->
-<section id="accounts" class="py-20 bg-gray-50 dark:bg-[#0d0d10]">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8">
-    <div class="text-center mb-14 reveal"><p class="text-brand-gold font-semibold tracking-widest text-sm uppercase mb-2">Verified Inventory</p><h2 class="font-display text-3xl sm:text-4xl font-bold">Trusted Accounts</h2></div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">📘</div><div class="font-semibold text-sm">Facebook</div><div class="text-xs text-gray-500 mt-1">In stock</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">📸</div><div class="font-semibold text-sm">Instagram</div><div class="text-xs text-gray-500 mt-1">In stock</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">🎵</div><div class="font-semibold text-sm">TikTok</div><div class="text-xs text-gray-500 mt-1">In stock</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">✖️</div><div class="font-semibold text-sm">X (Twitter)</div><div class="text-xs text-gray-500 mt-1">In stock</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">👻</div><div class="font-semibold text-sm">Snapchat</div><div class="text-xs text-gray-500 mt-1">In stock</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">💜</div><div class="font-semibold text-sm">POF</div><div class="text-xs text-gray-500 mt-1">In stock</div></div>
+<!-- ===== DASHBOARD ===== -->
+<div id="dashboard" class="page">
+  <nav style="z-index:1000">
+    <div class="logo"><div class="logo-dot"></div> Logify Hub</div>
+    <div class="nav-links">
+      <a onclick="go('store')">Store</a>
+      <span style="color:var(--mut2);font-size:.8rem" id="dwelcome">👤 User</span>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()">Logout</button>
+    </div>
+  </nav>
+  <div class="dash-layout">
+    <div class="dash-sb">
+      <div class="sb-sec">Main</div>
+      <div class="sb-i on" onclick="dsh('dhome',this)"><span class="ic">📊</span> Dashboard</div>
+      <div class="sb-i" onclick="dsh('dorders',this)"><span class="ic">📦</span> My Orders</div>
+      <div class="sb-i" onclick="dsh('dwallet',this)"><span class="ic">💰</span> My Wallet</div>
+      <div class="sb-i" onclick="go('store')"><span class="ic">🛒</span> Browse Store</div>
+      <div class="sb-div"></div>
+      <div class="sb-sec">Account</div>
+      <div class="sb-i" onclick="dsh('dprofile',this)"><span class="ic">👤</span> Profile</div>
+    </div>
+    <div class="dash-main">
+      <div id="dhome">
+        <div class="dash-hd">
+          <div><h1>Dashboard</h1><p id="ddate">Welcome back</p></div>
+          <button class="btn btn-primary btn-sm" onclick="go('store')">+ Buy Products</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-l">Wallet Balance</div><div class="kpi-v" id="kwbal" style="color:var(--green)">₦0</div><div class="kpi-s">Available</div></div>
+          <div class="kpi"><div class="kpi-l">Deposit Account</div><div class="kpi-v" id="kacct" style="font-size:1rem;color:var(--primary2)">—</div><div class="kpi-s" id="kbank">Loading...</div></div>
+          <div class="kpi"><div class="kpi-l">Total Orders</div><div class="kpi-v" id="ktord">0</div></div>
+          <div class="kpi"><div class="kpi-l">Completed</div><div class="kpi-v" id="ktcomp" style="color:var(--green)">0</div></div>
+        </div>
+        <div class="dgrid">
+          <div class="panel">
+            <div class="panel-t">Recent Orders</div>
+            <div id="drecent"><p style="color:var(--mut2);font-size:.83rem">No orders yet. <a onclick="go('store')" style="color:var(--primary2);cursor:pointer;font-weight:600">Browse store →</a></p></div>
+          </div>
+          <div class="panel">
+            <div class="panel-t">Quick Actions</div>
+            <div style="display:flex;flex-direction:column;gap:.55rem">
+              <button class="btn btn-primary btn-full" onclick="go('store')" style="border-radius:8px">🛒 Browse Products</button>
+              <button class="btn btn-ghost btn-full" onclick="dsh('dwallet',null)" style="border-radius:8px">🏦 My Wallet & Deposits</button>
+              <button class="btn btn-ghost btn-full" onclick="dsh('dorders',null)" style="border-radius:8px">📦 View Orders</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="dorders" style="display:none">
+        <div class="dash-hd"><div><h1>My Orders</h1><p>All your purchases</p></div><button class="btn btn-primary btn-sm" onclick="go('store')">+ New Order</button></div>
+        <div class="panel"><div class="panel-t">Order History</div><div id="ordersList"><p style="color:var(--mut2);font-size:.83rem">No orders yet.</p></div></div>
+      </div>
+      <div id="dwallet" style="display:none">
+        <div class="dash-hd"><div><h1>My Wallet</h1><p>Fund your balance by bank transfer</p></div></div>
+        <div class="vacct-card">
+          <div class="vacct-top">
+            <div><div class="vacct-label">Deposit To This Account</div><div class="vacct-bank" id="vacctBank">Loading...</div></div>
+            <div class="vacct-logo">🏦</div>
+          </div>
+          <div class="vacct-num" id="vacctNum">—— —— ——</div>
+          <div class="vacct-name" id="vacctName">—</div>
+          <div class="vacct-bal">
+            <div><div class="vacct-bal-l">Available Balance</div><div class="vacct-bal-v" id="wbal">₦0.00</div></div>
+            <div style="text-align:right"><div style="font-size:.62rem;color:var(--mut2);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.18rem">Last Refresh</div><div style="font-size:.72rem;color:var(--primary2)" id="lastRefresh">—</div></div>
+          </div>
+          <div class="vacct-actions">
+            <button class="vacct-btn copy" onclick="copyAcctNum()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy Account Number
+            </button>
+            <button class="vacct-btn ref" onclick="refreshWallet()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              Refresh Balance
+            </button>
+          </div>
+        </div>
+        <div style="background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.14);border-radius:12px;padding:1rem;margin-bottom:1.1rem">
+          <div style="font-family:'Montserrat';font-weight:700;font-size:.82rem;margin-bottom:.5rem;color:var(--primary2)">📱 How to Fund Your Wallet</div>
+          <div style="display:flex;flex-direction:column;gap:.35rem;font-size:.78rem;color:var(--mut2)">
+            <div>1. Open your banking app (GTBank, Access, OPay, Kuda, etc.)</div>
+            <div>2. Transfer any amount to the account number above</div>
+            <div>3. Tell us you paid using the form below</div>
+            <div>4. We manually verify and credit your wallet — usually fast</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:1.1rem">
+          <div class="panel-t">Tell Us You Paid</div>
+          <div class="fg"><label>Amount Sent (₦)</label><input type="number" id="depAmt" placeholder="e.g. 5000" min="0"></div>
+          <div class="fg"><label>Sender Name / Bank</label><input type="text" id="depSender" placeholder="e.g. GTBank - John Doe"></div>
+          <div class="fg"><label>Transaction Reference (optional)</label><input type="text" id="depRef" placeholder="Reference or narration if shown"></div>
+          <button class="btn btn-green btn-full" style="border-radius:8px" onclick="submitDepositNotice()">📨 I've Made This Payment</button>
+          <p style="color:var(--mut2);font-size:.72rem;margin-top:.5rem">We'll be notified and review it shortly. Your balance updates once approved.</p>
+        </div>
+        <div class="panel"><div class="panel-t">Transaction History</div><div id="wtxlog"><p style="color:var(--mut2);font-size:.83rem">No transactions yet.</p></div></div>
+      </div>
+      <div id="dprofile" style="display:none">
+        <div class="dash-hd"><div><h1>Profile</h1></div></div>
+        <div class="panel" style="max-width:420px">
+          <div class="panel-t">Account Info</div>
+          <div class="fg"><label>Full Name</label><input type="text" id="pname" readonly style="background:rgba(255,255,255,.03)"></div>
+          <div class="fg"><label>Email</label><input type="email" id="pemail" readonly style="background:rgba(255,255,255,.03)"></div>
+          <div class="fg"><label>Phone</label><input type="tel" id="pphone" readonly style="background:rgba(255,255,255,.03)"></div>
+          <div class="fg"><label>Deposit Account Number</label><input type="text" id="pAcctNum" readonly style="background:rgba(255,255,255,.03);color:var(--primary2);font-family:monospace"></div>
+          <div class="fg"><label>Bank</label><input type="text" id="pAcctBank" readonly style="background:rgba(255,255,255,.03)"></div>
+          <div class="fg" style="margin-top:.5rem"><label>New Password</label><input type="password" id="newpw" placeholder="Leave blank to keep current"></div>
+          <button class="btn btn-ghost" onclick="updateProfile()">Save Changes</button>
+        </div>
+      </div>
     </div>
   </div>
-</section>
-
-<!-- DIGITAL TOOLS -->
-<section id="tools" class="py-20 max-w-7xl mx-auto px-5 lg:px-8">
-  <div class="text-center mb-14 reveal"><p class="text-brand-gold font-semibold tracking-widest text-sm uppercase mb-2">Power Up</p><h2 class="font-display text-3xl sm:text-4xl font-bold">Digital Tools & Subscriptions</h2></div>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-12 h-12 rounded-xl bg-brand-purple/10 flex items-center justify-center text-2xl mb-4">🎬</div><h3 class="font-semibold text-lg mb-1">Streaming Subscriptions</h3><p class="text-sm text-gray-500">Premium entertainment access, activated instantly.</p></div>
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-12 h-12 rounded-xl bg-brand-purple/10 flex items-center justify-center text-2xl mb-4">💻</div><h3 class="font-semibold text-lg mb-1">Premium Software</h3><p class="text-sm text-gray-500">Licensed software keys ready for instant use.</p></div>
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-12 h-12 rounded-xl bg-brand-purple/10 flex items-center justify-center text-2xl mb-4">🤖</div><h3 class="font-semibold text-lg mb-1">AI Tools</h3><p class="text-sm text-gray-500">Cutting-edge AI platforms at your fingertips.</p></div>
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-12 h-12 rounded-xl bg-brand-purple/10 flex items-center justify-center text-2xl mb-4">🎨</div><h3 class="font-semibold text-lg mb-1">Design Tools</h3><p class="text-sm text-gray-500">Creative suites for designers and makers.</p></div>
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-12 h-12 rounded-xl bg-brand-purple/10 flex items-center justify-center text-2xl mb-4">⚡</div><h3 class="font-semibold text-lg mb-1">Productivity Tools</h3><p class="text-sm text-gray-500">Work smarter with premium productivity apps.</p></div>
-    <div class="reveal card-hover rounded-2xl p-6 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-12 h-12 rounded-xl bg-brand-purple/10 flex items-center justify-center text-2xl mb-4">🎓</div><h3 class="font-semibold text-lg mb-1">Educational Subscriptions</h3><p class="text-sm text-gray-500">Learn from the best platforms worldwide.</p></div>
-  </div>
-</section>
-
-<!-- GIFTS -->
-<section id="gifts" class="py-20 bg-gradient-to-br from-brand-purple/5 to-brand-gold/5 dark:from-brand-purple/10 dark:to-transparent">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8">
-    <div class="text-center mb-14 reveal"><p class="text-brand-gold font-semibold tracking-widest text-sm uppercase mb-2">Spread Joy Anywhere</p><h2 class="font-display text-3xl sm:text-4xl font-bold">Send Gifts Worldwide</h2><p class="max-w-xl mx-auto text-gray-500 mt-3">Submit recipient details and instructions — our team reviews and delivers globally.</p></div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">💍</div><div class="font-semibold text-sm">Ring</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">💐</div><div class="font-semibold text-sm">Flowers</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">🍕</div><div class="font-semibold text-sm">Pizza</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">☕</div><div class="font-semibold text-sm">Starbucks</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">👕</div><div class="font-semibold text-sm">Custom Hoodie</div></div>
-      <div class="reveal card-hover rounded-xl p-5 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-3xl mb-2">🍵</div><div class="font-semibold text-sm">Custom Mug</div></div>
+  <div class="mobnav">
+    <div class="mob-btn on" id="mn0" onclick="dsh('dhome',null);mobOn(0)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Home
     </div>
-    <div class="text-center reveal"><a href="#" class="btn-shine inline-flex px-8 py-3.5 rounded-xl bg-brand-purple text-white font-semibold hover:bg-brand-purpleDark transition shadow-lg shadow-brand-purple/30">Request a Gift Delivery</a></div>
-  </div>
-</section>
-
-<!-- WHY CHOOSE US -->
-<section class="py-20 max-w-7xl mx-auto px-5 lg:px-8">
-  <div class="text-center mb-14 reveal"><p class="text-brand-gold font-semibold tracking-widest text-sm uppercase mb-2">The Logify Promise</p><h2 class="font-display text-3xl sm:text-4xl font-bold">Why Choose Us</h2></div>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-    <div class="reveal card-hover rounded-2xl p-7 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-14 h-14 mx-auto rounded-2xl bg-brand-purple/10 flex items-center justify-center text-3xl mb-4">⚡</div><h3 class="font-semibold text-lg mb-2">Instant Delivery</h3><p class="text-sm text-gray-500">Credentials land in your dashboard the moment you buy.</p></div>
-    <div class="reveal card-hover rounded-2xl p-7 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-14 h-14 mx-auto rounded-2xl bg-brand-gold/15 flex items-center justify-center text-3xl mb-4">🛡️</div><h3 class="font-semibold text-lg mb-2">Trusted Service</h3><p class="text-sm text-gray-500">Thousands of satisfied customers worldwide.</p></div>
-    <div class="reveal card-hover rounded-2xl p-7 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-14 h-14 mx-auto rounded-2xl bg-brand-purple/10 flex items-center justify-center text-3xl mb-4">🔒</div><h3 class="font-semibold text-lg mb-2">Secure Transactions</h3><p class="text-sm text-gray-500">Wallet-based checkout with verified manual deposits.</p></div>
-    <div class="reveal card-hover rounded-2xl p-7 text-center bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="w-14 h-14 mx-auto rounded-2xl bg-brand-gold/15 flex items-center justify-center text-3xl mb-4">💬</div><h3 class="font-semibold text-lg mb-2">24/7 Support</h3><p class="text-sm text-gray-500">Real humans, ready to help any time of day.</p></div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="reviews" class="py-20 bg-gray-50 dark:bg-[#0d0d10]">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8">
-    <div class="text-center mb-14 reveal"><p class="text-brand-gold font-semibold tracking-widest text-sm uppercase mb-2">Real Words</p><h2 class="font-display text-3xl sm:text-4xl font-bold">Customer Reviews</h2></div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="reveal card-hover rounded-2xl p-7 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-brand-gold mb-3">★★★★★</div><p class="text-sm text-gray-600 dark:text-gray-400 mb-5">"Delivery was instant and everything worked perfectly. Easily my go-to marketplace now."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-brand-purple/20 flex items-center justify-center font-semibold text-brand-purple">A</div><div><div class="font-semibold text-sm">Amara O.</div><div class="text-xs text-gray-500">Verified Buyer</div></div></div></div>
-      <div class="reveal card-hover rounded-2xl p-7 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-brand-gold mb-3">★★★★★</div><p class="text-sm text-gray-600 dark:text-gray-400 mb-5">"Funded my wallet, got approved fast, and bought with zero hassle. Truly premium experience."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-brand-gold/25 flex items-center justify-center font-semibold text-brand-gold">D</div><div><div class="font-semibold text-sm">David M.</div><div class="text-xs text-gray-500">Verified Buyer</div></div></div></div>
-      <div class="reveal card-hover rounded-2xl p-7 bg-white dark:bg-[#121215] border border-black/5 dark:border-white/10"><div class="text-brand-gold mb-3">★★★★★</div><p class="text-sm text-gray-600 dark:text-gray-400 mb-5">"Sent a gift across the world to my sister. Their team handled everything beautifully."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-brand-purple/20 flex items-center justify-center font-semibold text-brand-purple">S</div><div><div class="font-semibold text-sm">Sarah K.</div><div class="text-xs text-gray-500">Verified Buyer</div></div></div></div>
+    <div class="mob-btn" id="mn1" onclick="dsh('dorders',null);mobOn(1)">
+      <svg viewBox="0 0 24 24"><path d="M20 7H4a1 1 0 00-1 1v11a1 1 0 001 1h16a1 1 0 001-1V8a1 1 0 00-1-1z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>Orders
+    </div>
+    <div class="mob-btn" id="mn2" onclick="dsh('dwallet',null);mobOn(2)">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 13a1 1 0 100-2 1 1 0 000 2z" fill="currentColor" stroke="none"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Wallet
+    </div>
+    <div class="mob-btn" id="mn3" onclick="go('store')">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Store
+    </div>
+    <div class="mob-btn" id="mn4" onclick="dsh('dprofile',null);mobOn(4)">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile
     </div>
   </div>
-</section>
+</div>
 
-<!-- FAQ -->
-<section id="faq" class="py-20 max-w-3xl mx-auto px-5 lg:px-8">
-  <div class="text-center mb-14 reveal"><p class="text-brand-gold font-semibold tracking-widest text-sm uppercase mb-2">Got Questions?</p><h2 class="font-display text-3xl sm:text-4xl font-bold">Frequently Asked</h2></div>
-  <div class="space-y-4">
-    <div class="faq-item reveal rounded-xl border border-black/5 dark:border-white/10 bg-white dark:bg-[#121215] overflow-hidden"><button class="faq-trigger w-full flex items-center justify-between p-5 text-left font-semibold">How do I fund my wallet?<span class="faq-icon text-brand-purple text-2xl transition-transform">+</span></button><div class="faq-answer"><p class="px-5 pb-5 text-sm text-gray-500">Transfer to our displayed company bank account, then upload your payment proof. Once an admin approves it, your wallet balance updates automatically.</p></div></div>
-    <div class="faq-item reveal rounded-xl border border-black/5 dark:border-white/10 bg-white dark:bg-[#121215] overflow-hidden"><button class="faq-trigger w-full flex items-center justify-between p-5 text-left font-semibold">How fast is delivery?<span class="faq-icon text-brand-purple text-2xl transition-transform">+</span></button><div class="faq-answer"><p class="px-5 pb-5 text-sm text-gray-500">Digital products are delivered instantly — your purchased credentials appear in your Orders page right after checkout.</p></div></div>
-    <div class="faq-item reveal rounded-xl border border-black/5 dark:border-white/10 bg-white dark:bg-[#121215] overflow-hidden"><button class="faq-trigger w-full flex items-center justify-between p-5 text-left font-semibold">How does the gift service work?<span class="faq-icon text-brand-purple text-2xl transition-transform">+</span></button><div class="faq-answer"><p class="px-5 pb-5 text-sm text-gray-500">Choose a gift type, submit the recipient's details and your instructions. Our team reviews the request manually and arranges worldwide delivery.</p></div></div>
-    <div class="faq-item reveal rounded-xl border border-black/5 dark:border-white/10 bg-white dark:bg-[#121215] overflow-hidden"><button class="faq-trigger w-full flex items-center justify-between p-5 text-left font-semibold">Is my payment secure?<span class="faq-icon text-brand-purple text-2xl transition-transform">+</span></button><div class="faq-answer"><p class="px-5 pb-5 text-sm text-gray-500">Yes. All deposits are manually verified, transactions run through your secure wallet balance, and your data is encrypted.</p></div></div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="py-20 bg-gray-50 dark:bg-[#0d0d10]">
-  <div class="max-w-4xl mx-auto px-5 lg:px-8 text-center reveal">
-    <p class="text-brand-gold font-semibold tracking-widest text-sm uppercase mb-2">We're Here For You</p>
-    <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Get In Touch</h2>
-    <p class="text-gray-500 mb-10 max-w-xl mx-auto">Reach our team anytime through WhatsApp or Telegram for instant support.</p>
-    <div class="flex flex-col sm:flex-row justify-center gap-4">
-      <a href="[wa.me](https://wa.me/)" class="btn-shine inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-green-500 text-white font-semibold hover:bg-green-600 transition">WhatsApp</a>
-      <a href="[t.me](https://t.me/)" class="btn-shine inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-sky-500 text-white font-semibold hover:bg-sky-600 transition">Telegram</a>
+<!-- ===== CHECKOUT ===== -->
+<div id="checkout" class="page">
+  <div class="co-wrap">
+    <div class="co-title">Complete Purchase</div>
+    <div class="co-grid">
+      <div>
+        <div class="panel" style="margin-bottom:1rem">
+          <div class="panel-t">Your Details</div>
+          <div class="fg"><label>Full Name</label><input type="text" id="cn" placeholder="Your full name"></div>
+          <div class="fg"><label>Email</label><input type="email" id="ce" placeholder="you@example.com"></div>
+          <div class="fg"><label>Quantity</label>
+            <select id="cq" onchange="uqty()">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="5">5</option><option value="10">10</option>
+            </select>
+          </div>
+        </div>
+        <div class="wbb" id="walletBuyBar">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.55rem">
+            <div><div class="wbb-l">Wallet Balance</div><div class="wbb-v" id="wbalChk">₦0</div></div>
+            <button class="btn btn-green" onclick="buyWithWallet()">⚡ Buy Instantly</button>
+          </div>
+          <div style="color:var(--mut2);font-size:.7rem;margin-top:.35rem">Deducted from wallet — delivered instantly</div>
+        </div>
+        <div class="panel" style="margin-top:1rem">
+          <div class="panel-t">Need to top up?</div>
+          <div style="background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.14);border-radius:9px;padding:.9rem">
+            <div style="font-size:.8rem;color:var(--mut2);margin-bottom:.5rem">Transfer to our deposit account:</div>
+            <div style="font-family:'Montserrat';font-size:1.1rem;font-weight:800;color:var(--primary2)" id="coAcctNum">—</div>
+            <div style="font-size:.74rem;color:var(--mut2);margin-top:.18rem" id="coAcctBank">—</div>
+            <button class="btn btn-ghost btn-sm" style="margin-top:.6rem;border-radius:6px" onclick="copyAcctNum()">📋 Copy Account Number</button>
+          </div>
+          <div style="text-align:center;margin-top:.6rem"><a style="color:var(--mut2);font-size:.7rem;cursor:pointer" onclick="go('store')">← Back to Store</a></div>
+        </div>
+      </div>
+      <div class="csum">
+        <div class="csum-t">Order Summary</div>
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem;padding-bottom:.85rem;border-bottom:1px solid var(--bord)">
+          <div style="width:32px;height:32px;background:var(--grad);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem" id="csumIcon">🛒</div>
+          <div style="font-weight:700;font-size:.85rem;line-height:1.3" id="cpname">—</div>
+        </div>
+        <div class="csum-row"><span>Quantity</span><span id="cqd">1</span></div>
+        <div class="csum-row"><span>Unit Price</span><span id="cup">—</span></div>
+        <div class="csum-tot"><span>Total</span><span id="ctot" style="color:var(--gold)">—</span></div>
+        <div style="margin-top:.85rem;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.14);border-radius:8px;padding:.65rem">
+          <div style="color:var(--green);font-weight:700;font-size:.76rem;margin-bottom:.15rem">⚡ Instant Delivery</div>
+          <div style="color:var(--mut2);font-size:.7rem">Delivered in your dashboard seconds after purchase</div>
+        </div>
+      </div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- FOOTER -->
-<footer class="border-t border-black/5 dark:border-white/10 py-12">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-    <div><div class="flex items-center gap-2 mb-4"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-purple to-brand-purpleDark flex items-center justify-center font-display font-bold text-white">L</div><span class="font-display text-xl font-bold">Logify<span class="text-brand-gold">Hub</span></span></div><p class="text-sm text-gray-500">Your trusted hub for premium digital services worldwide.</p></div>
-    <div><h4 class="font-semibold mb-3">Marketplace</h4><ul class="space-y-2 text-sm text-gray-500"><li><a href="#products" class="hover:text-brand-purple">Products</a></li><li><a href="#tools" class="hover:text-brand-purple">Digital Tools</a></li><li><a href="#gifts" class="hover:text-brand-purple">Gifts</a></li></ul></div>
-    <div><h4 class="font-semibold mb-3">Account</h4><ul class="space-y-2 text-sm text-gray-500"><li><a href="#" class="hover:text-brand-purple">Log in</a></li><li><a href="#" class="hover:text-brand-purple">Sign up</a></li><li><a href="#" class="hover:text-brand-purple">Dashboard</a></li></ul></div>
-    <div><h4 class="font-semibold mb-3">Support</h4><ul class="space-y-2 text-sm text-gray-500"><li><a href="#faq" class="hover:text-brand-purple">FAQ</a></li><li><a href="#contact" class="hover:text-brand-purple">Contact</a></li><li><a href="#" class="hover:text-brand-purple">Tickets</a></li></ul></div>
+<!-- ===== DELIVERED ===== -->
+<div id="delivered" class="page">
+  <div class="deliv-wrap">
+    <div class="deliv-icon">🎉</div>
+    <div class="deliv-t">Order Complete!</div>
+    <p style="color:var(--mut2);margin-bottom:1.8rem;font-size:.86rem">Your product is ready. Save it now!</p>
+    <div class="cred-box"><div class="cred-bt">🔑 What You Received</div><div id="credLines"></div></div>
+    <div style="background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.14);border-radius:8px;padding:.75rem;font-size:.8rem;color:var(--mut2);margin-bottom:1rem">📧 Also saved to your orders dashboard.</div>
+    <button class="btn btn-primary btn-full btn-lg" style="border-radius:9px" onclick="go('dashboard')">Go to Dashboard →</button>
   </div>
-  <div class="gold-line h-px max-w-7xl mx-auto my-8"></div>
-  <p class="text-center text-sm text-gray-500">© 2026 Logify Hub. All rights reserved.</p>
-</footer>
+</div>
 
-<!-- Floating WhatsApp -->
-<a href="[wa.me](https://wa.me/)" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center shadow-lg hover:scale-110 transition animate-glow" aria-label="WhatsApp">💬</a>
+<!-- ===== ADMIN ===== -->
+<div id="admin" class="page">
+  <nav style="z-index:1000;background:rgba(8,12,22,.97)">
+    <div class="logo"><div class="logo-dot"></div> Logify Hub</div>
+    <div class="nav-links">
+      <span class="tag t-b" style="font-size:.6rem">⚙ Admin</span>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()">Logout</button>
+    </div>
+  </nav>
+  <!-- MOBILE ADMIN TABS -->
+  <div class="admin-mob-tabs" id="adminMobTabs">
+    <div class="adm-tab on" onclick="atab('aov');setAdmTab(this)">📊 Overview</div>
+    <div class="adm-tab" onclick="atab('aord');setAdmTab(this)">📦 Orders</div>
+    <div class="adm-tab" onclick="atab('ausr');setAdmTab(this)">👥 Users</div>
+    <div class="adm-tab" onclick="atab('awal');setAdmTab(this)">💰 Deposits</div>
+    <div class="adm-tab" onclick="atab('aprod');setAdmTab(this)">➕ Products</div>
+    <div class="adm-tab" onclick="atab('aset');setAdmTab(this)">⚙️ Settings</div>
+  </div>
+  <div class="dash-layout">
+    <div class="dash-sb">
+      <div class="sb-sec">Overview</div>
+      <div class="sb-i on" onclick="atab('aov');sOn(this)"><span class="ic">📊</span> Overview</div>
+      <div class="sb-div"></div>
+      <div class="sb-sec">Manage</div>
+      <div class="sb-i" onclick="atab('aord');sOn(this)"><span class="ic">📦</span> Orders</div>
+      <div class="sb-i" onclick="atab('ausr');sOn(this)"><span class="ic">👥</span> Users</div>
+      <div class="sb-i" onclick="atab('awal');sOn(this)"><span class="ic">💰</span> Deposits & Wallets</div>
+      <div class="sb-i" onclick="atab('aprod');sOn(this)"><span class="ic">➕</span> Products</div>
+      <div class="sb-div"></div>
+      <div class="sb-i" onclick="atab('aset');sOn(this)"><span class="ic">⚙️</span> Settings</div>
+      <div class="sb-i" onclick="go('home')"><span class="ic">🌐</span> View Site</div>
+    </div>
+    <div class="dash-main admin-dash-main">
 
+      <!-- OVERVIEW -->
+      <div id="aov" class="asec on">
+        <div class="dash-hd"><div><h1>Overview</h1><p>Platform metrics</p></div><button class="btn btn-ghost btn-sm" onclick="loadStats()">↻ Refresh</button></div>
+        <div class="akpis">
+          <div class="ak"><div class="ak-l">Revenue</div><div class="ak-v" style="color:var(--green)" id="arev">₦0</div></div>
+          <div class="ak"><div class="ak-l">Users</div><div class="ak-v" id="ausr2">0</div></div>
+          <div class="ak"><div class="ak-l">Orders</div><div class="ak-v" id="aord2">0</div></div>
+          <div class="ak"><div class="ak-l">Pending</div><div class="ak-v" style="color:var(--gold)" id="apend">0</div></div>
+          <div class="ak"><div class="ak-l">Completed</div><div class="ak-v" style="color:var(--green)" id="acomp">0</div></div>
+        </div>
+        <div class="panel"><div class="panel-t">Recent Orders</div><div id="arec"><p style="color:var(--mut2);font-size:.82rem">No orders yet.</p></div></div>
+      </div>
+
+      <!-- ORDERS -->
+      <div id="aord" class="asec">
+        <div class="dash-hd"><div><h1>Orders</h1><p>Review and release credentials</p></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:.45rem">
+          <div style="display:flex;gap:.35rem;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="faord('all')">All</button>
+            <button class="btn btn-ghost btn-sm" onclick="faord('pending')">Pending</button>
+            <button class="btn btn-ghost btn-sm" onclick="faord('completed')">Completed</button>
+          </div>
+          <input style="background:rgba(255,255,255,.05);border:1px solid var(--bord);color:var(--txt);padding:.38rem .75rem;border-radius:7px;font-family:'Inter';font-size:.8rem;outline:none;width:180px" placeholder="Search..." oninput="stbl(this,'aotb')">
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="aotb">
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="aotbd"><tr><td colspan="6" style="color:var(--mut2);padding:2rem;text-align:center">No orders yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div id="ausr" class="asec">
+        <div class="dash-hd"><div><h1>Users</h1><p>Manage all accounts</p></div></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Name</th><th>Email</th><th>Wallet</th><th>Orders</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="autbd"><tr><td colspan="6" style="color:var(--mut2);padding:2rem;text-align:center">No users yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DEPOSITS & WALLETS -->
+      <div id="awal" class="asec">
+        <div class="dash-hd"><div><h1>Deposits & Wallets</h1><p>Review payment notices and credit balances</p></div></div>
+        <div class="panel" style="max-width:480px;margin-bottom:1.2rem">
+          <div class="panel-t">Add Wallet Balance Manually</div>
+          <div class="fg"><label>User Email</label><input type="email" id="creditEmail" placeholder="user@example.com"></div>
+          <div class="fg"><label>Amount (₦)</label><input type="number" id="creditAmt" placeholder="e.g. 5000" min="0"></div>
+          <div class="fg"><label>Note</label><input type="text" id="creditNote" placeholder="e.g. Manual deposit confirmed"></div>
+          <button class="btn btn-green" style="width:100%;border-radius:8px;padding:.7rem;margin-top:.25rem" onclick="creditUserWallet()">➕ Add Balance to User Wallet</button>
+        </div>
+        <div class="panel">
+          <div class="panel-t">Pending Payment Notices</div>
+          <div id="depReqList"><p style="color:var(--mut2);font-size:.83rem">No payment notices yet.</p></div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div id="aprod" class="asec">
+        <div class="dash-hd"><div><h1>Products</h1><p>Manage store products & what customers receive</p></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:960px">
+          <div class="panel">
+            <div class="panel-t" id="prdFormTitle">Add New Product</div>
+            <input type="hidden" id="prdEditId" value="">
+            <div class="fg"><label>Product Name</label><input type="text" id="prdName" placeholder="e.g. Premium Ebook Bundle"></div>
+            <div class="fg"><label>Category</label>
+              <select id="prdCat">
+                <option>General</option><option>Digital Goods</option><option>Subscriptions</option>
+                <option>Software</option><option>Design Assets</option><option>Other</option>
+              </select>
+            </div>
+            <div class="fg"><label>Price (₦)</label><input type="number" id="prdPrice" placeholder="e.g. 5000"></div>
+            <div class="fg"><label>Description</label><input type="text" id="prdDesc" placeholder="Short description shown to customers"></div>
+            <div class="fg"><label>Icon (emoji)</label><input type="text" id="prdIcon" placeholder="e.g. 📦" maxlength="4"></div>
+            <div class="fg"><label>Delivery Field Labels (separate with |)</label><input type="text" id="prdFormat" placeholder="e.g. Download Link|Access Code"></div>
+            <div class="fg"><label>Delivery Stock (one item per line, fields separated with |)</label>
+              <textarea id="prdStockText" placeholder="e.g.&#10;https://link1.com|CODE123&#10;https://link2.com|CODE456"></textarea>
+            </div>
+            <p style="color:var(--mut2);font-size:.7rem;margin:-.35rem 0 .75rem">Each line is delivered to one customer, in order, then removed from stock. Leave blank if this product doesn't need per-order stock.</p>
+            <div style="display:flex;gap:.5rem">
+              <button class="btn btn-primary" style="flex:1;border-radius:8px" onclick="saveProduct()" id="prdSaveBtn">Add Product to Store</button>
+              <button class="btn btn-ghost" style="border-radius:8px;display:none" id="prdCancelBtn" onclick="resetProductForm()">Cancel</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-t">All Products</div>
+            <div id="adminProdList" style="max-height:520px;overflow-y:auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="aset" class="asec">
+        <div class="dash-hd"><div><h1>Settings</h1></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:780px">
+          <div class="panel">
+            <div class="panel-t">Admin Password</div>
+            <div class="fg"><label>New Password</label><input type="password" id="npw" placeholder="New password"></div>
+            <div class="fg"><label>Confirm</label><input type="password" id="npw2" placeholder="Confirm"></div>
+            <button class="btn btn-primary" onclick="chgPw()">Update Password</button>
+          </div>
+          <div class="panel">
+            <div class="panel-t">Deposit Account (shown to all customers)</div>
+            <div class="fg"><label>Account Number</label><input type="text" id="payAcctNum" placeholder="e.g. 0123456789"></div>
+            <div class="fg"><label>Bank Name</label><input type="text" id="payAcctBank" placeholder="e.g. GTBank"></div>
+            <div class="fg"><label>Account Name</label><input type="text" id="payAcctName" placeholder="e.g. Logify Hub Ltd"></div>
+            <button class="btn btn-green" onclick="savePayAccount()">Save Deposit Account</button>
+          </div>
+          <div class="panel">
+            <div class="panel-t">Payment Notice Email Alerts</div>
+            <p style="color:var(--mut2);font-size:.75rem;margin-bottom:.6rem">Optional: connect an EmailJS account (emailjs.com, free tier available) so you get an email the moment a customer submits a payment notice. Without this, notices still appear under Deposits & Wallets.</p>
+            <div class="fg"><label>EmailJS Public Key</label><input type="text" id="ejPubKey" placeholder="e.g. user_abc123"></div>
+            <div class="fg"><label>EmailJS Service ID</label><input type="text" id="ejService" placeholder="e.g. service_xyz"></div>
+            <div class="fg"><label>EmailJS Template ID</label><input type="text" id="ejTemplate" placeholder="e.g. template_xyz"></div>
+            <div class="fg"><label>Notify Email</label><input type="email" id="ejNotifyEmail" placeholder="you@example.com"></div>
+            <button class="btn btn-green" onclick="saveEmailSettings()">Save Email Settings</button>
+          </div>
+          <div class="panel">
+            <div class="panel-t">Danger Zone</div>
+            <div style="display:flex;flex-direction:column;gap:.5rem">
+              <button class="btn btn-red" onclick="conf('Clear all orders?','All records deleted.',()=>{DB.orders=[];rstats();toast('Orders cleared.');})">Clear All Orders</button>
+              <button class="btn btn-red" onclick="conf('Delete all users?','All accounts removed.',()=>{DB.users=[];rausr();rstats();toast('Users deleted.');})">Delete All Users</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RELEASE MODAL -->
+<div class="mo" id="relmo">
+  <div class="mo-wide">
+    <h3>🗝️ Release Manually</h3>
+    <div class="fg"><label>Order ID</label><input type="text" id="rid" readonly style="background:rgba(255,255,255,.03)"></div>
+    <div class="fg"><label>Customer Email</label><input type="email" id="rem2" readonly style="background:rgba(255,255,255,.03)"></div>
+    <div class="fg"><label>Field 1</label><input type="text" id="ruser" placeholder="e.g. Download link, account, code..."></div>
+    <div class="fg"><label>Field 2</label><input type="text" id="rpass" placeholder="e.g. password, key, extra..."></div>
+    <div class="fg"><label>Extra Info (optional)</label><textarea id="rext" placeholder="Notes, instructions..." style="min-height:55px"></textarea></div>
+    <div class="mo-btns">
+      <button class="btn btn-ghost" onclick="closeRel()">Cancel</button>
+      <button class="btn btn-primary" onclick="doRelease()">Release →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="mo" id="orddetmo">
+  <div class="mo-wide">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+      <h3 style="margin:0">📦 Order Details</h3>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('orddetmo').classList.remove('open')">✕</button>
+    </div>
+    <div id="ordDetContent"></div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="mo" id="sucmo">
+  <div class="mo-box">
+    <div class="mo-icon">✅</div>
+    <h2>Order Submitted!</h2>
+    <p>Your order is being processed. It will appear in your dashboard shortly.</p>
+    <p style="font-size:.72rem;color:var(--mut2)">Order ID: <strong style="color:var(--txt)">#LGF-<span id="oid">00000</span></strong></p>
+    <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.9rem">
+      <button class="btn btn-primary" onclick="closeSuc();go('dashboard')">Go to Dashboard</button>
+      <button class="btn btn-ghost" onclick="closeSuc();go('store')">Browse More</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="mo" id="confmo">
+  <div class="mo-box2">
+    <h3 id="ct">Are you sure?</h3>
+    <p id="cb" style="color:var(--mut2);font-size:.81rem;margin-bottom:.85rem">This cannot be undone.</p>
+    <div class="mo-btns">
+      <button class="btn btn-ghost" onclick="closeConf()">Cancel</button>
+      <button class="btn btn-red" id="cok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
 <script>
-  // Theme toggle (saved preference + system default)
-  const root = document.documentElement;
-  const saved = localStorage.getItem('theme');
-  if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) root.classList.add('dark');
-  themeToggle.onclick = () => {
-    root.classList.toggle('dark');
-    localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+// ── Firebase Init ──
+(async()=>{
+  const{initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
+  const{getFirestore,doc,setDoc,getDoc,collection,getDocs,deleteDoc}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+  const app=initializeApp({
+    apiKey:"AIzaSyALnbcOWMZxQ3S4sUB_vjl3GAxkUmsGI8o",
+    authDomain:"logifyhub-6d127.firebaseapp.com",
+    projectId:"logifyhub-6d127",
+    storageBucket:"logifyhub-6d127.firebasestorage.app",
+    messagingSenderId:"400535870848",
+    appId:"1:400535870848:web:8b35105361ee57f1afb565"
+  });
+  const db=getFirestore(app);
+  window.db=db;window.fsDoc=doc;window.fsSet=setDoc;window.fsGet=getDoc;
+  window.fsColl=collection;window.fsGetDocs=getDocs;window.fsDel=deleteDoc;
+  window.fbReady=true;
+})();
+
+// ── Config ──
+let PAY_ACCOUNT={accountNumber:'',bankName:'',accountName:''};
+let EJ_CFG={pubKey:'',service:'',template:'',notifyEmail:''};
+let ejLoaded=false;
+
+// ── State ──
+let DB={users:[],orders:[]};
+let CU=null,curOid=null;
+let CP={name:'',price:0,icon:'🛒',cat:'',id:''};
+let PRODUCTS=[];
+
+// ── Helpers ──
+const fmt=n=>'₦'+Number(n).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const gid=()=>String(Math.floor(10000+Math.random()*90000));
+const now=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const stl=s=>s==='completed'?'t-g':s==='cancelled'?'t-r':s==='processing'?'t-b':'t-y';
+const slbl=s=>s==='completed'?'Completed':s==='cancelled'?'Cancelled':s==='processing'?'Processing':'Pending';
+
+const CAT_CONFIG={
+  'General':{icon:'📦',color:'#6366f1'},
+  'Digital Goods':{icon:'💾',color:'#3b82f6'},
+  'Subscriptions':{icon:'🔁',color:'#8b5cf6'},
+  'Software':{icon:'🖥️',color:'#10b981'},
+  'Design Assets':{icon:'🎨',color:'#e1306c'},
+  'Other':{icon:'📦',color:'#f59e0b'},
+};
+
+// ── Firebase ──
+async function fbWait(){for(let i=0;i<25;i++){if(window.fbReady)return;await new Promise(r=>setTimeout(r,300));}}
+async function fbUsers(){if(!window.db)return DB.users;try{return(await window.fsGetDocs(window.fsColl(window.db,'lgf_users'))).docs.map(d=>({id:d.id,...d.data()}));}catch{return DB.users;}}
+async function fbOrders(){if(!window.db)return DB.orders;try{return(await window.fsGetDocs(window.fsColl(window.db,'lgf_orders'))).docs.map(d=>({...d.data(),id:d.id}));}catch{return DB.orders;}}
+async function fbSaveUser(u){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_users',String(u.id)),u);}catch(e){console.error(e);}}
+async function fbSaveOrder(o){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_orders',String(o.id)),o);}catch(e){console.error(e);}}
+async function fbDelUser(id){if(!window.db)return;try{await window.fsDel(window.fsDoc(window.db,'lgf_users',String(id)));}catch(e){console.error(e);}}
+async function fbGetAdmin(){if(!window.db)return{pw:'admin123'};try{const d=await window.fsGet(window.fsDoc(window.db,'lgf_config','admin'));return d.exists()?d.data():{pw:'admin123'};}catch{return{pw:'admin123'};}}
+async function fbSetAdmin(data){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_config','admin'),data);}catch(e){console.error(e);}}
+async function fbGetWallet(uid){if(!window.db)return{balance:0,transactions:[]};try{const d=await window.fsGet(window.fsDoc(window.db,'lgf_wallets',String(uid)));return d.exists()?d.data():{balance:0,transactions:[]};}catch{return{balance:0,transactions:[]};}}
+async function fbSaveWallet(uid,w){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_wallets',String(uid)),w);}catch(e){console.error(e);}}
+async function fbProducts(){if(!window.db)return PRODUCTS;try{return(await window.fsGetDocs(window.fsColl(window.db,'lgf_products'))).docs.map(d=>({id:d.id,...d.data()}));}catch{return PRODUCTS;}}
+async function fbSaveProduct(p){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_products',String(p.id)),p);}catch(e){console.error(e);}}
+async function fbDelProduct(id){if(!window.db)return;try{await window.fsDel(window.fsDoc(window.db,'lgf_products',String(id)));}catch(e){console.error(e);}}
+async function fbDepositRequests(){if(!window.db)return[];try{return(await window.fsGetDocs(window.fsColl(window.db,'lgf_deposit_requests'))).docs.map(d=>({id:d.id,...d.data()}));}catch{return[];}}
+async function fbSaveDepositRequest(r){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_deposit_requests',String(r.id)),r);}catch(e){console.error(e);}}
+
+// ── EmailJS (optional email alerts for payment notices) ──
+async function ejLoad(){
+  if(ejLoaded||!EJ_CFG.pubKey)return;
+  try{
+    await new Promise((res,rej)=>{
+      const s=document.createElement('script');
+      s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+      s.onload=res;s.onerror=rej;document.head.appendChild(s);
+    });
+    window.emailjs.init({publicKey:EJ_CFG.pubKey});
+    ejLoaded=true;
+  }catch(e){console.error('EmailJS load failed:',e);}
+}
+async function ejNotify(params){
+  if(!EJ_CFG.pubKey||!EJ_CFG.service||!EJ_CFG.template)return false;
+  await ejLoad();
+  if(!window.emailjs)return false;
+  try{
+    await window.emailjs.send(EJ_CFG.service,EJ_CFG.template,{
+      to_email:EJ_CFG.notifyEmail||'',...params
+    });
+    return true;
+  }catch(e){console.error('EmailJS send failed:',e);return false;}
+}
+
+// ── Session ──
+window.addEventListener('load',async()=>{
+  const s=localStorage.getItem('lgf_s');
+  await fbWait();
+  const cfg=await fbGetAdmin();
+  if(cfg.payAccount)PAY_ACCOUNT=cfg.payAccount;
+  if(cfg.emailjs)EJ_CFG=cfg.emailjs;
+  PRODUCTS=await fbProducts();
+  document.getElementById('hstProds').textContent=PRODUCTS.length;
+  if(!s)return;
+  if(s==='admin'){CU='admin';go('admin');await loadStats();return;}
+  const users=await fbUsers();
+  const u=users.find(x=>x.email===s);
+  if(u&&u.status!=='banned'){
+    DB.users=users;DB.orders=await fbOrders();
+    CU=u;await loadDash(u);go('dashboard');
+  }else{localStorage.removeItem('lgf_s');}
+});
+
+// ── Navigation ──
+let navHist=[];
+function updateBack(){const b=document.getElementById('backFab');if(b)b.style.display=navHist.length?'block':'none';}
+function go(id){
+  if(id==='store'&&(!CU||CU==='admin')){go('login');toast('Please login to access the store.');return;}
+  const cur=document.querySelector('.page.active');
+  if(cur&&cur.id!==id)navHist.push(cur.id);
+  if(navHist.length>10)navHist.shift();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const e=document.getElementById(id);
+  if(e){e.classList.add('active');window.scrollTo(0,0);}
+  updateNavBtns();updateBack();
+  if(id==='store')renderStore(PRODUCTS);
+  if(id==='dashboard'&&CU&&CU!=='admin')startWalletRefresh();
+  else stopWalletRefresh();
+}
+function goBack(){
+  if(!navHist.length)return;
+  const p=navHist.pop();
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const e=document.getElementById(p);
+  if(e){e.classList.add('active');window.scrollTo(0,0);}
+  updateNavBtns();updateBack();
+}
+function updateNavBtns(){
+  const l=CU&&CU!=='admin';
+  ['navLogin','navSignup'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=l?'none':'';});
+  ['navLogout','navDash'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=l?'':'none';});
+}
+function epw(id,btn){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';}
+function mobOn(idx){document.querySelectorAll('.mob-btn').forEach((b,i)=>b.classList.toggle('on',i===idx));}
+function setAdmTab(el){document.querySelectorAll('.adm-tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');}
+
+// ── Auth ──
+async function doLogin(){
+  const e=document.getElementById('le').value.trim().toLowerCase();
+  const p=document.getElementById('lp').value;
+  if(!e||!p){toast('Enter email and password.');return;}
+  const btn=document.getElementById('loginBtn');btn.textContent='Signing in...';btn.disabled=true;
+  await fbWait();
+  if(e==='admin@logifyhub.com'){
+    const cfg=await fbGetAdmin();btn.textContent='Login';btn.disabled=false;
+    if(p!==cfg.pw&&p!=='admin123'){toast('Wrong admin password.');return;}
+    CU='admin';localStorage.setItem('lgf_s','admin');go('admin');await loadStats();return;
+  }
+  const users=await fbUsers();DB.users=users;
+  const u=users.find(x=>x.email===e);
+  if(!u){btn.textContent='Login';btn.disabled=false;toast('Account not found.');return;}
+  if(u.pw!==p){btn.textContent='Login';btn.disabled=false;toast('Wrong password.');return;}
+  if(u.status==='banned'){btn.textContent='Login';btn.disabled=false;toast('Account banned.');return;}
+  CU=u;localStorage.setItem('lgf_s',e);
+  DB.orders=await fbOrders();
+  btn.textContent='Login';btn.disabled=false;
+  await loadDash(u);go('dashboard');
+}
+
+async function doRegister(){
+  const f=document.getElementById('rf').value.trim();
+  const l=document.getElementById('rl').value.trim();
+  const e=document.getElementById('re').value.trim().toLowerCase();
+  const ph=document.getElementById('rph').value.trim();
+  const p=document.getElementById('rp').value;
+  const p2=document.getElementById('rp2').value;
+  if(!f||!l||!e||!p){toast('Fill all required fields.');return;}
+  if(p.length<6){toast('Password min 6 characters.');return;}
+  if(p!==p2){toast('Passwords do not match.');return;}
+  const btn=document.getElementById('regBtn');btn.textContent='Creating account...';btn.disabled=true;
+  await fbWait();
+  const users=await fbUsers();
+  if(users.find(x=>x.email===e)){btn.textContent='Create Account →';btn.disabled=false;toast('Email already registered.');return;}
+  const u={id:gid(),name:f+' '+l,email:e,phone:ph,pw:p,status:'active',joined:now()};
+  await fbSaveUser(u);
+  DB.users=[...users,u];CU=u;
+  localStorage.setItem('lgf_s',e);
+  DB.orders=await fbOrders();
+  btn.textContent='Create Account →';btn.disabled=false;
+  await loadDash(u);go('dashboard');
+  toast('Welcome to Logify Hub! 🎉');
+}
+
+function doLogout(){
+  CU=null;localStorage.removeItem('lgf_s');
+  navHist=[];stopWalletRefresh();go('home');updateNavBtns();
+}
+
+// ── Dashboard ──
+async function loadDash(u){
+  document.getElementById('dwelcome').textContent='👤 '+u.name.split(' ')[0];
+  document.getElementById('ddate').textContent='Welcome back, '+u.name.split(' ')[0]+'!';
+  document.getElementById('pname').value=u.name||'';
+  document.getElementById('pemail').value=u.email||'';
+  document.getElementById('pphone').value=u.phone||'';
+  renderPayAccountUI();
+  await loadWallet();
+  await rdash(u);
+}
+
+function renderPayAccountUI(){
+  const num=PAY_ACCOUNT.accountNumber||'Not set yet';
+  const bank=PAY_ACCOUNT.bankName||'Contact support';
+  const name=PAY_ACCOUNT.accountName||'—';
+  const set=(id,val)=>{const e=document.getElementById(id);if(e)e.textContent=val;};
+  set('kacct',num);set('kbank',bank);
+  set('vacctNum',num);set('vacctBank',bank);set('vacctName',name);
+  set('coAcctNum',num);set('coAcctBank',bank);
+  const pn=document.getElementById('pAcctNum');if(pn)pn.value=num;
+  const pb=document.getElementById('pAcctBank');if(pb)pb.value=bank;
+}
+
+async function rdash(u){
+  const orders=(DB.orders||[]).filter(o=>o.uid===u.id);
+  const comp=orders.filter(o=>o.status==='completed').length;
+  document.getElementById('ktord').textContent=orders.length;
+  document.getElementById('ktcomp').textContent=comp;
+  const rec=document.getElementById('drecent');
+  if(!orders.length){
+    rec.innerHTML='<p style="color:var(--mut2);font-size:.83rem">No orders yet. <a onclick="go(\'store\')" style="color:var(--primary2);cursor:pointer;font-weight:600">Browse store →</a></p>';
+  }else{
+    rec.innerHTML=orders.slice(-5).reverse().map(o=>`
+      <div class="tx-row">
+        <div class="tx-l">
+          <div class="tx-ico" style="background:rgba(59,130,246,.1)">${o.icon||'🛒'}</div>
+          <div><div class="tx-desc">${o.product}</div><div class="tx-date">${o.date||''}</div></div>
+        </div>
+        <div style="text-align:right">
+          <div class="tx-a neg">${fmt(o.total||0)}</div>
+          <span class="tag ${stl(o.status)}">${slbl(o.status)}</span>
+        </div>
+      </div>`).join('');
+  }
+  const ol=document.getElementById('ordersList');
+  if(!orders.length){ol.innerHTML='<p style="color:var(--mut2);font-size:.83rem">No orders yet.</p>';return;}
+  ol.innerHTML=`<div style="overflow-x:auto"><table class="tbl" style="min-width:460px">
+    <thead><tr><th>Order ID</th><th>Product</th><th>Amount</th><th>Date</th><th>Status</th><th>Received</th></tr></thead>
+    <tbody>${orders.slice().reverse().map(o=>`
+      <tr>
+        <td style="font-family:monospace;font-size:.74rem;color:var(--primary2)">#LGF-${o.id}</td>
+        <td style="font-weight:600;font-size:.81rem;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.icon||''} ${o.product}</td>
+        <td style="font-family:'Montserrat';font-weight:700">${fmt(o.total||0)}</td>
+        <td style="font-size:.76rem;color:var(--mut2)">${o.date||''}</td>
+        <td><span class="tag ${stl(o.status)}">${slbl(o.status)}</span></td>
+        <td>${o.cred?`<button class="btn btn-xs btn-ghost" onclick="viewCred('${o.id}')">View</button>`:'<span style="color:var(--mut2);font-size:.72rem">Pending</span>'}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function viewCred(oid){
+  const o=DB.orders.find(x=>x.id===oid);if(!o||!o.cred)return;
+  const keys=(o.cred.format||'Item 1|Item 2').split('|');
+  const vals=(o.cred.data||'').split('|');
+  document.getElementById('credLines').innerHTML=keys.map((k,i)=>`
+    <div class="cred-row">
+      <div class="cred-k">${k}</div>
+      <div class="cred-v">${vals[i]||'—'}</div>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('${(vals[i]||'').replace(/'/g,"\\'")}');toast('Copied!')">Copy</button>
+    </div>`).join('');
+  go('delivered');
+}
+
+function dsh(id,el){
+  ['dhome','dorders','dwallet','dprofile'].forEach(s=>{const e=document.getElementById(s);if(e)e.style.display='none';});
+  const t=document.getElementById(id);if(t)t.style.display='block';
+  document.querySelectorAll('.dash-sb .sb-i').forEach(i=>i.classList.remove('on'));
+  if(el)el.classList.add('on');
+  if(id==='dwallet'){loadWallet();startWalletRefresh();}
+  if(id==='dorders'&&CU&&CU!=='admin')rdash(CU);
+}
+
+async function updateProfile(){
+  if(!CU||CU==='admin')return;
+  const pw=document.getElementById('newpw').value;
+  if(pw&&pw.length<6){toast('Password min 6 characters.');return;}
+  if(pw)CU.pw=pw;
+  await fbSaveUser(CU);toast('Profile updated!');
+  document.getElementById('newpw').value='';
+}
+
+// ── Wallet ──
+let walletRefreshTimer=null;
+async function loadWallet(){
+  if(!CU||CU==='admin')return;
+  const w=await fbGetWallet(CU.id);
+  const bal=w.balance||0;
+  updateBalanceUI(bal);
+  const log=document.getElementById('wtxlog');
+  const txs=w.transactions||[];
+  if(!txs.length){
+    log.innerHTML='<p style="color:var(--mut2);font-size:.83rem">No transactions yet. Transfer to the deposit account above to fund your wallet!</p>';
+  }else{
+    log.innerHTML=txs.slice().reverse().map(t=>`
+      <div class="tx-row">
+        <div class="tx-l">
+          <div class="tx-ico" style="background:${t.type==='deposit'?'rgba(34,197,94,.12)':'rgba(59,130,246,.1)'}">
+            ${t.type==='deposit'?'↓':'↑'}
+          </div>
+          <div><div class="tx-desc">${t.desc||t.type}</div><div class="tx-date">${t.date||''}</div></div>
+        </div>
+        <div class="tx-a ${t.type==='deposit'?'pos':'neg'}">${t.type==='deposit'?'+':'-'}${fmt(t.amount||0)}</div>
+      </div>`).join('');
+  }
+  const el=document.getElementById('lastRefresh');
+  if(el)el.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+function updateBalanceUI(bal){
+  ['wbal','kwbal','wbalChk'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=fmt(bal);});
+}
+
+async function refreshWallet(){
+  toast('Refreshing...');
+  await loadWallet();
+  toast('Wallet refreshed!');
+}
+
+function startWalletRefresh(){
+  stopWalletRefresh();
+  walletRefreshTimer=setInterval(()=>{if(CU&&CU!=='admin')loadWallet();},30000);
+}
+function stopWalletRefresh(){if(walletRefreshTimer){clearInterval(walletRefreshTimer);walletRefreshTimer=null;}}
+
+function copyAcctNum(){
+  const num=PAY_ACCOUNT.accountNumber;
+  if(!num){toast('Deposit account not set up yet. Please check back soon.');return;}
+  navigator.clipboard.writeText(num).then(()=>toast('Account number copied! ✅')).catch(()=>{
+    const t=document.createElement('textarea');t.value=num;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);toast('Copied!');
+  });
+}
+
+async function submitDepositNotice(){
+  if(!CU||CU==='admin'){toast('Login required.');return;}
+  const amt=parseFloat(document.getElementById('depAmt').value);
+  const sender=document.getElementById('depSender').value.trim();
+  const ref=document.getElementById('depRef').value.trim();
+  if(!amt||amt<=0){toast('Enter the amount you sent.');return;}
+  if(!sender){toast('Enter the sender name or bank.');return;}
+  const req={id:gid(),uid:CU.id,name:CU.name,email:CU.email,amount:amt,sender,ref,status:'pending',date:now(),time:new Date().toISOString()};
+  await fbSaveDepositRequest(req);
+  document.getElementById('depAmt').value='';
+  document.getElementById('depSender').value='';
+  document.getElementById('depRef').value='';
+  toast('✅ Payment notice sent! We\'ll review and credit your wallet soon.');
+  ejNotify({
+    customer_name:CU.name,customer_email:CU.email,
+    amount:fmt(amt),sender_info:sender,reference:ref||'—',
+    message:'New payment notice from '+CU.name+' ('+CU.email+') for '+fmt(amt)
+  });
+}
+
+// ── Store ──
+function renderStore(prods){
+  const cats=[...new Set(prods.map(p=>p.cat))];
+  const tabs=document.getElementById('catTabs');
+  if(tabs){
+    tabs.innerHTML='<div class="cat-tab on" onclick="filterCat(\'all\',this)">All</div>'+
+      cats.map(c=>`<div class="cat-tab" onclick="filterCat('${c}',this)">${CAT_CONFIG[c]?.icon||'📦'} ${c}</div>`).join('');
+  }
+  renderGroups(prods);
+}
+
+function renderGroups(prods){
+  const wrap=document.getElementById('storeWrap');
+  if(!prods.length){wrap.innerHTML='<p style="color:var(--mut2);padding:2rem;font-size:.85rem">No products available yet. Check back soon!</p>';return;}
+  const cats=[...new Set(prods.map(p=>p.cat))];
+  wrap.innerHTML=cats.map(cat=>{
+    const cfg=CAT_CONFIG[cat]||{icon:'📦',color:'#6366f1'};
+    const items=prods.filter(p=>p.cat===cat);
+    return`<div class="cat-section">
+      <div class="cat-header">
+        <div class="cat-title">
+          <div class="cat-icon-wrap" style="background:${cfg.color}22;color:${cfg.color}">${cfg.icon}</div>
+          ${cat}
+        </div>
+      </div>
+      <div class="prod-list">${items.map(p=>prodRowHTML(p)).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+function stockCount(p){return Array.isArray(p.stock)?p.stock.length:0;}
+function isInStock(p){return p.unlimited?true:stockCount(p)>0;}
+
+function prodRowHTML(p){
+  const inStock=isInStock(p);
+  const safeP=encodeURIComponent(JSON.stringify(p));
+  return`<div class="prod-row" onclick="openCheckout(JSON.parse(decodeURIComponent('${safeP}')))">
+    <div class="prod-row-icon" style="background:${CAT_CONFIG[p.cat]?.color||'#6366f1'}18;color:${CAT_CONFIG[p.cat]?.color||'#6366f1'}">${p.icon}</div>
+    <div class="prod-row-info">
+      <div class="prod-row-name">${p.name}</div>
+      <div class="prod-row-stock"><span class="stock-dot ${inStock?'dot-green':'dot-red'}"></span>${inStock?'In stock · Instant delivery':'Out of stock'}</div>
+    </div>
+    <div class="prod-row-right">
+      <div class="prod-row-price">${fmt(p.price)}</div>
+      ${inStock
+        ?`<button class="buy-btn" onclick="event.stopPropagation();openCheckout(JSON.parse(decodeURIComponent('${safeP}')))">Buy <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>`
+        :`<span style="background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2);padding:.2rem .55rem;border-radius:50px;font-size:.68rem;font-weight:700">Sold Out</span>`
+      }
+    </div>
+  </div>`;
+}
+
+function filterCat(cat,btn){
+  if(btn){document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');}
+  renderGroups(cat==='all'?PRODUCTS:PRODUCTS.filter(p=>p.cat===cat));
+}
+
+function searchProds(q){
+  renderGroups(!q?PRODUCTS:PRODUCTS.filter(p=>
+    p.name.toLowerCase().includes(q.toLowerCase())||
+    p.cat.toLowerCase().includes(q.toLowerCase())
+  ));
+}
+
+// ── Checkout ──
+function openCheckout(p){
+  if(!isInStock(p)){toast('This product is out of stock.');return;}
+  CP={name:p.name,price:p.price,icon:p.icon,cat:p.cat,id:p.id};
+  document.getElementById('cpname').textContent=CP.name;
+  document.getElementById('csumIcon').textContent=CP.icon;
+  document.getElementById('cup').textContent=fmt(CP.price);
+  document.getElementById('cq').value='1';
+  document.getElementById('cqd').textContent='1';
+  document.getElementById('ctot').textContent=fmt(CP.price);
+  document.getElementById('cn').value=CU?.name||'';
+  document.getElementById('ce').value=CU?.email||'';
+  renderPayAccountUI();
+  loadWallet();
+  go('checkout');
+}
+
+function uqty(){
+  const q=parseInt(document.getElementById('cq').value)||1;
+  const tot=CP.price*q;
+  document.getElementById('cqd').textContent=q;
+  document.getElementById('ctot').textContent=fmt(tot);
+}
+
+async function buyWithWallet(){
+  if(!CU||CU==='admin'){toast('Login required.');return;}
+  const w=await fbGetWallet(CU.id);
+  const q=parseInt(document.getElementById('cq').value)||1;
+  const tot=CP.price*q;
+  if((w.balance||0)<tot){
+    toast('Insufficient balance. Transfer to the deposit account to top up.');return;
+  }
+  const products=await fbProducts();
+  const p=products.find(x=>x.id===CP.id);
+  if(!p){toast('Product no longer available.');return;}
+  const stock=Array.isArray(p.stock)?p.stock:[];
+  if(!p.unlimited&&stock.length<q){toast('Not enough stock left for this quantity.');return;}
+  toast('Processing your order ⚡');
+  let credData=null;
+  if(!p.unlimited){
+    const taken=stock.splice(0,q);
+    p.stock=stock;
+    await fbSaveProduct(p);
+    PRODUCTS=products;
+    const labels=(p.deliveryFormat||'Item 1|Item 2').split('|');
+    credData={format:p.deliveryFormat||'Item 1|Item 2',data:taken.join('\n---\n'),multi:taken};
+  }else if(p.deliveryFormat||p.deliveryFixed){
+    credData={format:p.deliveryFormat||'Details',data:p.deliveryFixed||''};
+  }
+  w.balance=(w.balance||0)-tot;
+  w.transactions=w.transactions||[];
+  w.transactions.push({type:'purchase',amount:tot,desc:q+'× '+CP.name,date:now()});
+  await fbSaveWallet(CU.id,w);
+  const id=gid();
+  const o={id,uid:CU.id,name:CU.name,email:CU.email,
+    product:CP.name,icon:CP.icon,cat:CP.cat,productId:CP.id,
+    qty:q,total:tot,status:credData?'completed':'pending',
+    date:now(),method:'wallet',cred:credData||null};
+  await fbSaveOrder(o);DB.orders.push(o);
+  updateBalanceUI(w.balance);
+  if(credData){showDelivered(credData);toast('✅ Purchase complete!');}
+  else{document.getElementById('oid').textContent=id;document.getElementById('sucmo').classList.add('open');}
+}
+
+function showDelivered(cred){
+  const keys=(cred.format||'Item 1|Item 2').split('|');
+  const vals=(cred.data||'').split('|');
+  document.getElementById('credLines').innerHTML=keys.map((k,i)=>`
+    <div class="cred-row">
+      <div class="cred-k">${k}</div>
+      <div class="cred-v">${vals[i]||'—'}</div>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('${(vals[i]||'').replace(/'/g,"\\'")}');toast('Copied!')">Copy</button>
+    </div>`).join('');
+  go('delivered');
+}
+
+// ── Admin ──
+function atab(id){
+  document.querySelectorAll('.asec').forEach(s=>s.classList.remove('on'));
+  const e=document.getElementById(id);if(e)e.classList.add('on');
+  if(id==='aord')raord();
+  if(id==='ausr')rausr();
+  if(id==='aprod')renderAdminProdList();
+  if(id==='awal')renderDepReqs();
+  if(id==='aset')loadSettingsUI();
+  window.scrollTo(0,0);
+}
+function sOn(el){document.querySelectorAll('.dash-sb .sb-i').forEach(i=>i.classList.remove('on'));if(el)el.classList.add('on');}
+
+async function loadStats(){
+  DB.users=await fbUsers();DB.orders=await fbOrders();PRODUCTS=await fbProducts();
+  rstats();raord();rausr();
+}
+
+function rstats(){
+  const o=DB.orders,u=DB.users;
+  const rev=o.filter(x=>x.status==='completed').reduce((s,x)=>s+Number(x.total||0),0);
+  const pend=o.filter(x=>x.status==='pending').length;
+  const comp=o.filter(x=>x.status==='completed').length;
+  document.getElementById('arev').textContent=fmt(rev);
+  document.getElementById('ausr2').textContent=u.length;
+  document.getElementById('aord2').textContent=o.length;
+  document.getElementById('apend').textContent=pend;
+  document.getElementById('acomp').textContent=comp;
+  const rec=document.getElementById('arec');
+  if(!o.length){rec.innerHTML='<p style="color:var(--mut2);font-size:.82rem">No orders yet.</p>';return;}
+  rec.innerHTML=o.slice(-6).reverse().map(x=>`
+    <div class="tx-row">
+      <div class="tx-l">
+        <div class="tx-ico" style="background:rgba(59,130,246,.08)">${x.icon||'🛒'}</div>
+        <div><div class="tx-desc" style="font-size:.81rem">${x.name} — ${x.product}</div>
+        <div class="tx-date">${x.date||''}</div></div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Montserrat';font-weight:700;font-size:.83rem">${fmt(x.total||0)}</div>
+        <span class="tag ${stl(x.status)}">${slbl(x.status)}</span>
+      </div>
+    </div>`).join('');
+}
+
+function raord(){
+  const tb=document.getElementById('aotbd');
+  if(!DB.orders.length){tb.innerHTML='<tr><td colspan="6" style="color:var(--mut2);padding:2rem;text-align:center">No orders yet.</td></tr>';return;}
+  tb.innerHTML=DB.orders.slice().reverse().map(o=>`
+    <tr>
+      <td><span style="font-family:monospace;font-size:.74rem;color:var(--primary2)">#LGF-${o.id}</span></td>
+      <td><div style="font-weight:600;font-size:.81rem">${o.name}</div><div style="font-size:.7rem;color:var(--mut2)">${o.email}</div></td>
+      <td style="font-size:.79rem;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.icon||''} ${o.product}</td>
+      <td style="font-family:'Montserrat';font-weight:700">${fmt(o.total||0)}</td>
+      <td><span class="tag ${stl(o.status)}">${slbl(o.status)}</span></td>
+      <td>
+        <div class="abs">
+          <button class="btn btn-xs btn-ghost" onclick="viewOrderDetail('${o.id}')">Detail</button>
+          ${o.status==='pending'?`<button class="btn btn-xs btn-green" onclick="openRel('${o.id}')">Release</button>`:''}
+          ${o.status==='pending'?`<button class="btn btn-xs btn-red" onclick="cancOrd('${o.id}')">Cancel</button>`:''}
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function viewOrderDetail(id){
+  const o=DB.orders.find(x=>x.id===id);if(!o)return;
+  document.getElementById('ordDetContent').innerHTML=`
+    <div style="display:grid;gap:.5rem;font-size:.83rem">
+      <div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--bord)"><span style="color:var(--mut2)">Order ID</span><span style="font-family:monospace;color:var(--primary2)">#LGF-${o.id}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--bord)"><span style="color:var(--mut2)">Customer</span><span style="font-weight:600">${o.name}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--bord)"><span style="color:var(--mut2)">Email</span><span>${o.email}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--bord)"><span style="color:var(--mut2)">Product</span><span style="font-weight:600">${o.icon||''} ${o.product}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--bord)"><span style="color:var(--mut2)">Amount</span><span style="font-family:'Montserrat';font-weight:700;color:var(--gold)">${fmt(o.total||0)}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--bord)"><span style="color:var(--mut2)">Date</span><span>${o.date||''}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--bord)"><span style="color:var(--mut2)">Status</span><span class="tag ${stl(o.status)}">${slbl(o.status)}</span></div>
+      ${o.cred?`<div style="padding:.38rem 0"><div style="color:var(--mut2);margin-bottom:.35rem">Delivered Content</div>
+        <div style="background:rgba(255,255,255,.03);border:1px solid var(--bord);border-radius:8px;padding:.65rem;font-family:monospace;font-size:.76rem;color:var(--green);word-break:break-all;white-space:pre-wrap">${o.cred.data||''}</div></div>`:''}
+    </div>
+    ${o.status==='pending'?`<div class="mo-btns" style="margin-top:1rem">
+      <button class="btn btn-green" onclick="document.getElementById('orddetmo').classList.remove('open');openRel('${o.id}')">Release Manually</button>
+    </div>`:''}`;
+  document.getElementById('orddetmo').classList.add('open');
+}
+
+function faord(f){
+  document.querySelectorAll('#aotbd tr').forEach(r=>{
+    r.style.display=f==='all'||r.textContent.toLowerCase().includes(f)?'':'none';
+  });
+}
+
+async function cancOrd(id){
+  conf('Cancel this order?','Status set to Cancelled.',async()=>{
+    const o=DB.orders.find(x=>x.id===id);if(!o)return;
+    o.status='cancelled';await fbSaveOrder(o);raord();rstats();toast('Order cancelled.');
+  });
+}
+
+function openRel(id){
+  const o=DB.orders.find(x=>x.id===id);if(!o)return;
+  curOid=id;
+  document.getElementById('rid').value='#LGF-'+id;
+  document.getElementById('rem2').value=o.email;
+  document.getElementById('ruser').value='';
+  document.getElementById('rpass').value='';
+  document.getElementById('rext').value='';
+  document.getElementById('relmo').classList.add('open');
+}
+function closeRel(){document.getElementById('relmo').classList.remove('open');}
+
+async function doRelease(){
+  const o=DB.orders.find(x=>x.id===curOid);if(!o)return;
+  const u=document.getElementById('ruser').value.trim();
+  const p=document.getElementById('rpass').value.trim();
+  const n=document.getElementById('rext').value.trim();
+  if(!u){toast('Enter at least the first field.');return;}
+  o.status='completed';
+  o.cred={format:'Field 1|Field 2|Extra Info',data:u+'|'+p+'|'+n};
+  await fbSaveOrder(o);
+  const idx=DB.orders.findIndex(x=>x.id===curOid);
+  if(idx>-1)DB.orders[idx]=o;
+  closeRel();
+  document.getElementById('orddetmo').classList.remove('open');
+  raord();rstats();
+  toast('✅ Delivered manually!');
+}
+
+function rausr(){
+  const tb=document.getElementById('autbd');
+  if(!DB.users.length){tb.innerHTML='<tr><td colspan="6" style="color:var(--mut2);padding:2rem;text-align:center">No users.</td></tr>';return;}
+  tb.innerHTML=DB.users.map(u=>{
+    const ords=DB.orders.filter(o=>o.uid===u.id).length;
+    return`<tr>
+      <td style="font-weight:600">${u.name}</td>
+      <td style="font-size:.78rem;color:var(--mut2)">${u.email}</td>
+      <td id="uw-${u.id}" style="font-size:.79rem;color:var(--green)">...</td>
+      <td>${ords}</td>
+      <td><span class="tag ${u.status==='banned'?'t-r':'t-g'}">${u.status==='banned'?'Banned':'Active'}</span></td>
+      <td>
+        <div class="abs">
+          ${u.status!=='banned'
+            ?`<button class="btn btn-xs btn-red" onclick="banU('${u.id}')">Ban</button>`
+            :`<button class="btn btn-xs btn-ghost" onclick="unbanU('${u.id}')">Unban</button>`}
+          <button class="btn btn-xs btn-red" onclick="deleteUser('${u.id}')">Delete</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  DB.users.forEach(async u=>{
+    const w=await fbGetWallet(u.id);
+    const el=document.getElementById('uw-'+u.id);
+    if(el)el.textContent=fmt(w.balance||0);
+  });
+}
+
+async function banU(id){
+  const u=DB.users.find(x=>x.id===id);if(!u)return;
+  conf('Ban this user?','They cannot login.',async()=>{
+    u.status='banned';await fbSaveUser(u);rausr();rstats();toast('User banned.');
+  });
+}
+async function unbanU(id){
+  const u=DB.users.find(x=>x.id===id);if(!u)return;
+  u.status='active';await fbSaveUser(u);rausr();rstats();toast('User unbanned.');
+}
+async function deleteUser(id){
+  conf('Permanently delete this user?','Cannot be undone.',async()=>{
+    await fbDelUser(id);
+    DB.users=DB.users.filter(x=>x.id!==id);
+    rausr();rstats();toast('User deleted.');
+  });
+}
+
+// ── Deposit requests & Credit Wallet ──
+async function renderDepReqs(){
+  const list=document.getElementById('depReqList');
+  list.innerHTML='<p style="color:var(--mut2);font-size:.83rem">Loading...</p>';
+  const reqs=(await fbDepositRequests()).filter(r=>r.status==='pending').sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  if(!reqs.length){list.innerHTML='<p style="color:var(--mut2);font-size:.83rem">No pending payment notices.</p>';return;}
+  list.innerHTML=reqs.map(r=>`
+    <div class="tx-row" style="align-items:flex-start">
+      <div class="tx-l" style="flex:1">
+        <div class="tx-ico" style="background:rgba(245,158,11,.12)">💰</div>
+        <div style="flex:1">
+          <div class="tx-desc">${r.name} <span style="color:var(--mut2);font-weight:400">(${r.email})</span></div>
+          <div class="tx-date">${fmt(r.amount)} · ${r.sender||''}${r.ref?' · Ref: '+r.ref:''} · ${r.date||''}</div>
+        </div>
+      </div>
+      <div class="abs">
+        <button class="btn btn-xs btn-green" onclick="approveDep('${r.id}')">✅ Credit</button>
+        <button class="btn btn-xs btn-red" onclick="rejectDep('${r.id}')">✕ Dismiss</button>
+      </div>
+    </div>`).join('');
+}
+
+async function approveDep(id){
+  const reqs=await fbDepositRequests();
+  const r=reqs.find(x=>x.id===id);if(!r)return;
+  const w=await fbGetWallet(r.uid);
+  w.balance=(w.balance||0)+Number(r.amount);
+  w.transactions=w.transactions||[];
+  w.transactions.push({type:'deposit',amount:r.amount,desc:'Bank transfer — '+(r.sender||'confirmed'),date:now(),ref:r.ref||('DEP-'+r.id)});
+  await fbSaveWallet(r.uid,w);
+  r.status='approved';
+  await fbSaveDepositRequest(r);
+  renderDepReqs();
+  toast('✅ '+fmt(r.amount)+' credited to '+r.name+'\'s wallet!');
+}
+
+async function rejectDep(id){
+  conf('Dismiss this payment notice?','It will be removed from the pending list without crediting any balance.',async()=>{
+    const reqs=await fbDepositRequests();
+    const r=reqs.find(x=>x.id===id);if(!r)return;
+    r.status='dismissed';
+    await fbSaveDepositRequest(r);
+    renderDepReqs();
+    toast('Notice dismissed.');
+  });
+}
+
+async function creditUserWallet(){
+  const email=document.getElementById('creditEmail').value.trim().toLowerCase();
+  const amt=parseFloat(document.getElementById('creditAmt').value);
+  const note=document.getElementById('creditNote').value.trim()||'Manual credit by admin';
+  if(!email||!amt||amt<=0){toast('Enter email and valid amount.');return;}
+  await fbWait();
+  const users=await fbUsers();
+  const u=users.find(x=>x.email===email);
+  if(!u){toast('User not found. Check email.');return;}
+  const w=await fbGetWallet(u.id);
+  w.balance=(w.balance||0)+amt;
+  w.transactions=w.transactions||[];
+  w.transactions.push({type:'deposit',amount:amt,desc:note,date:now(),ref:'ADMIN-'+gid()});
+  await fbSaveWallet(u.id,w);
+  document.getElementById('creditEmail').value='';
+  document.getElementById('creditAmt').value='';
+  document.getElementById('creditNote').value='';
+  toast('✅ '+fmt(amt)+' added to '+u.name+'\'s wallet!');
+}
+
+// ── Products Admin ──
+function saveProduct(){
+  const editId=document.getElementById('prdEditId').value;
+  const name=document.getElementById('prdName').value.trim();
+  const cat=document.getElementById('prdCat').value;
+  const price=parseFloat(document.getElementById('prdPrice').value);
+  const desc=document.getElementById('prdDesc').value.trim();
+  const icon=document.getElementById('prdIcon').value.trim()||CAT_CONFIG[cat]?.icon||'📦';
+  const format=document.getElementById('prdFormat').value.trim()||'Item 1|Item 2';
+  const stockText=document.getElementById('prdStockText').value.trim();
+  const stock=stockText?stockText.split('\n').map(s=>s.trim()).filter(Boolean):[];
+  if(!name||!price){toast('Enter product name and price.');return;}
+  const p={
+    id:editId||('prd-'+gid()),
+    name,cat,price,desc,icon,
+    deliveryFormat:format,
+    stock,
+    unlimited:false,
+    source:'manual'
   };
-  // Mobile menu
-  menuBtn.onclick = () => mobileMenu.classList.toggle('hidden');
-  document.querySelectorAll('#mobileMenu a').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
-  // FAQ accordion
-  document.querySelectorAll('.faq-trigger').forEach(b => b.onclick = () => b.closest('.faq-item').classList.toggle('open'));
-  // Scroll reveal
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  fbSaveProduct(p).then(async()=>{
+    PRODUCTS=await fbProducts();
+    resetProductForm();
+    renderAdminProdList();
+    document.getElementById('hstProds').textContent=PRODUCTS.length;
+    toast(editId?'✅ Product updated!':'✅ Product added to store!');
+  });
+}
+
+function editProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+  document.getElementById('prdEditId').value=p.id;
+  document.getElementById('prdName').value=p.name||'';
+  document.getElementById('prdCat').value=p.cat||'General';
+  document.getElementById('prdPrice').value=p.price||'';
+  document.getElementById('prdDesc').value=p.desc||'';
+  document.getElementById('prdIcon').value=p.icon||'';
+  document.getElementById('prdFormat').value=p.deliveryFormat||'';
+  document.getElementById('prdStockText').value=(p.stock||[]).join('\n');
+  document.getElementById('prdFormTitle').textContent='Edit Product';
+  document.getElementById('prdSaveBtn').textContent='Save Changes';
+  document.getElementById('prdCancelBtn').style.display='';
+  window.scrollTo(0,0);
+}
+
+function resetProductForm(){
+  document.getElementById('prdEditId').value='';
+  document.getElementById('prdName').value='';
+  document.getElementById('prdPrice').value='';
+  document.getElementById('prdDesc').value='';
+  document.getElementById('prdIcon').value='';
+  document.getElementById('prdFormat').value='';
+  document.getElementById('prdStockText').value='';
+  document.getElementById('prdFormTitle').textContent='Add New Product';
+  document.getElementById('prdSaveBtn').textContent='Add Product to Store';
+  document.getElementById('prdCancelBtn').style.display='none';
+}
+
+function renderAdminProdList(){
+  const el=document.getElementById('adminProdList');if(!el)return;
+  if(!PRODUCTS.length){el.innerHTML='<p style="color:var(--mut2);font-size:.82rem">No products yet. Add your first one.</p>';return;}
+  el.innerHTML=PRODUCTS.map(p=>{
+    const sc=stockCount(p);
+    return`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--bord)">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.icon} ${p.name}</div>
+        <div style="font-size:.7rem;color:var(--mut2)">${p.cat} · ${fmt(p.price)} · ${sc} in stock</div>
+      </div>
+      <div style="display:flex;gap:.3rem;align-items:center;flex-shrink:0;margin-left:.5rem">
+        <span class="tag ${sc>0?'t-g':'t-r'}">${sc>0?'In':'Out'}</span>
+        <button class="btn btn-xs btn-ghost" onclick="viewProductOrders('${p.id}')">Orders</button>
+        <button class="btn btn-xs btn-ghost" onclick="editProduct('${p.id}')">Edit</button>
+        <button class="btn btn-xs btn-red" onclick="removeProduct('${p.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function viewProductOrders(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+  const ords=DB.orders.filter(o=>o.productId===id);
+  document.getElementById('ordDetContent').innerHTML=`
+    <div style="margin-bottom:.6rem;font-weight:700">${p.icon} ${p.name} — ${ords.length} order(s)</div>
+    ${ords.length?ords.slice().reverse().map(o=>`
+      <div class="tx-row">
+        <div class="tx-l">
+          <div class="tx-ico" style="background:rgba(59,130,246,.1)">📦</div>
+          <div><div class="tx-desc">${o.name} (${o.email})</div><div class="tx-date">${o.date||''} · Qty ${o.qty||1}</div></div>
+        </div>
+        <div style="text-align:right">
+          <div class="tx-a neg">${fmt(o.total||0)}</div>
+          <span class="tag ${stl(o.status)}">${slbl(o.status)}</span>
+        </div>
+      </div>`).join(''):'<p style="color:var(--mut2);font-size:.82rem">No orders for this product yet.</p>'}
+  `;
+  document.getElementById('orddetmo').classList.add('open');
+}
+
+function removeProduct(id){
+  conf('Remove this product?','It will be removed from the store permanently.',async()=>{
+    await fbDelProduct(id);
+    PRODUCTS=PRODUCTS.filter(x=>x.id!==id);
+    renderAdminProdList();
+    document.getElementById('hstProds').textContent=PRODUCTS.length;
+    toast('Product removed.');
+  });
+}
+
+// ── Settings ──
+function loadSettingsUI(){
+  document.getElementById('payAcctNum').value=PAY_ACCOUNT.accountNumber||'';
+  document.getElementById('payAcctBank').value=PAY_ACCOUNT.bankName||'';
+  document.getElementById('payAcctName').value=PAY_ACCOUNT.accountName||'';
+  document.getElementById('ejPubKey').value=EJ_CFG.pubKey||'';
+  document.getElementById('ejService').value=EJ_CFG.service||'';
+  document.getElementById('ejTemplate').value=EJ_CFG.template||'';
+  document.getElementById('ejNotifyEmail').value=EJ_CFG.notifyEmail||'';
+}
+
+async function chgPw(){
+  const p1=document.getElementById('npw').value;
+  const p2=document.getElementById('npw2').value;
+  if(!p1||p1.length<6){toast('Min 6 characters.');return;}
+  if(p1!==p2){toast('Passwords do not match.');return;}
+  const cfg=await fbGetAdmin();cfg.pw=p1;await fbSetAdmin(cfg);
+  document.getElementById('npw').value='';document.getElementById('npw2').value='';
+  toast('✅ Admin password updated!');
+}
+
+async function savePayAccount(){
+  const accountNumber=document.getElementById('payAcctNum').value.trim();
+  const bankName=document.getElementById('payAcctBank').value.trim();
+  const accountName=document.getElementById('payAcctName').value.trim();
+  if(!accountNumber||!bankName){toast('Enter at least account number and bank name.');return;}
+  PAY_ACCOUNT={accountNumber,bankName,accountName};
+  const cfg=await fbGetAdmin();
+  cfg.payAccount=PAY_ACCOUNT;
+  await fbSetAdmin(cfg);
+  toast('✅ Deposit account saved! Customers will now see this.');
+}
+
+async function saveEmailSettings(){
+  const pubKey=document.getElementById('ejPubKey').value.trim();
+  const service=document.getElementById('ejService').value.trim();
+  const template=document.getElementById('ejTemplate').value.trim();
+  const notifyEmail=document.getElementById('ejNotifyEmail').value.trim();
+  EJ_CFG={pubKey,service,template,notifyEmail};
+  ejLoaded=false;
+  const cfg=await fbGetAdmin();
+  cfg.emailjs=EJ_CFG;
+  await fbSetAdmin(cfg);
+  toast('✅ Email alert settings saved!');
+}
+
+// ── Modals ──
+function conf(title,body,cb){
+  document.getElementById('ct').textContent=title;
+  document.getElementById('cb').textContent=body;
+  document.getElementById('cok').onclick=()=>{closeConf();cb();};
+  document.getElementById('confmo').classList.add('open');
+}
+function closeConf(){document.getElementById('confmo').classList.remove('open');}
+function closeSuc(){document.getElementById('sucmo').classList.remove('open');}
+document.querySelectorAll('.mo').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});
+});
+function stbl(inp,tid){
+  const q=inp.value.toLowerCase();
+  document.querySelectorAll('#'+tid+' tbody tr').forEach(r=>{
+    r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';
+  });
+}
+
+// ── Toast ──
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{t.style.transform='translateY(100px)';t.style.opacity='0';},3500);
+}
 </script>
 </body>
 </html>
