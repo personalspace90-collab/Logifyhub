@@ -1054,6 +1054,7 @@ let navHist=[];
 function updateBack(){const b=document.getElementById('backFab');if(b)b.style.display=navHist.length?'block':'none';}
 function go(id){
   if(id==='store'&&(!CU||CU==='admin')){go('login');toast('Please login to access the store.');return;}
+  if((id==='login'||id==='register')&&CU){go(CU==='admin'?'admin':'dashboard');return;}
   const cur=document.querySelector('.page.active');
   if(cur&&cur.id!==id)navHist.push(cur.id);
   if(navHist.length>10)navHist.shift();
@@ -1207,14 +1208,15 @@ function doLogout(){
 
 // ── Dashboard ──
 async function loadDash(u){
-  document.getElementById('dwelcome').textContent='👤 '+u.name.split(' ')[0];
-  document.getElementById('ddate').textContent='Welcome back, '+u.name.split(' ')[0]+'!';
-  document.getElementById('pname').value=u.name||'';
-  document.getElementById('pemail').value=u.email||'';
-  document.getElementById('pphone').value=u.phone||'';
-  renderPayAccountUI();
-  await loadWallet();
-  await rdash(u);
+  try{document.getElementById('ddate').textContent='Welcome back, '+u.name.split(' ')[0]+'!';}catch(e){console.error('ddate:',e);}
+  try{
+    document.getElementById('pname').value=u.name||'';
+    document.getElementById('pemail').value=u.email||'';
+    document.getElementById('pphone').value=u.phone||'';
+  }catch(e){console.error('profile fields:',e);}
+  try{renderPayAccountUI();}catch(e){console.error('renderPayAccountUI:',e);}
+  try{await loadWallet();}catch(e){console.error('loadWallet:',e);}
+  try{await rdash(u);}catch(e){console.error('rdash:',e);}
 }
 
 function renderPayAccountUI(){
@@ -1526,7 +1528,9 @@ function sOn(el){document.querySelectorAll('.dash-sb .sb-i').forEach(i=>i.classL
 
 async function loadStats(){
   DB.users=await fbUsers();DB.orders=await fbOrders();PRODUCTS=await fbProducts();
-  rstats();raord();rausr();
+  try{rstats();}catch(e){console.error('rstats:',e);}
+  try{raord();}catch(e){console.error('raord:',e);}
+  try{rausr();}catch(e){console.error('rausr:',e);}
 }
 
 function rstats(){
