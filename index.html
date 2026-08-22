@@ -18,15 +18,46 @@
 html{scroll-behavior:smooth;}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;}
 .page{display:none;min-height:100vh;}.page.active{display:block;}
-nav{position:fixed;top:0;left:0;right:0;z-index:999;height:60px;padding:0 1.5rem;
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:64px;padding:0 1.5rem;
   display:flex;align-items:center;justify-content:space-between;
-  background:rgba(10,15,26,.95);border-bottom:1px solid var(--bord);backdrop-filter:blur(12px);}
-.logo{display:flex;align-items:center;gap:.4rem;cursor:pointer;
-  font-family:'Montserrat';font-size:1.15rem;font-weight:800;color:var(--txt);}
-.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--grad);}
-.nav-links{display:flex;gap:1.2rem;align-items:center;}
-.nav-links a{color:var(--mut2);font-size:.83rem;font-weight:500;cursor:pointer;text-decoration:none;transition:color .2s;}
-.nav-links a:hover{color:var(--txt);}
+  background:rgba(9,13,22,.82);border-bottom:1px solid var(--bord);backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:0 1px 0 rgba(255,255,255,.03),0 12px 32px -16px rgba(0,0,0,.5);}
+.logo{display:flex;align-items:center;gap:.55rem;cursor:pointer;
+  font-family:'Montserrat';font-size:1.05rem;font-weight:800;color:var(--txt);letter-spacing:-.2px;}
+.logo-dot{width:30px;height:30px;border-radius:9px;flex-shrink:0;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;font-family:'Montserrat';font-weight:900;
+  font-size:.92rem;color:#fff;box-shadow:0 4px 14px -2px rgba(59,130,246,.5),inset 0 1px 0 rgba(255,255,255,.25);}
+.logo-dot::before{content:'L';}
+.nav-links{display:flex;gap:.5rem;align-items:center;}
+.nav-links a{color:var(--mut2);font-size:.81rem;font-weight:600;cursor:pointer;text-decoration:none;
+  transition:all .18s;padding:.42rem .8rem;border-radius:50px;}
+.nav-links a:hover{color:var(--txt);background:rgba(255,255,255,.05);}
+.user-chip{display:flex;align-items:center;gap:.5rem;padding:.3rem .8rem .3rem .3rem;
+  border-radius:50px;background:rgba(255,255,255,.04);border:1px solid var(--bord2);cursor:default;}
+.user-chip .av{width:26px;height:26px;border-radius:50%;background:var(--grad);display:flex;
+  align-items:center;justify-content:center;font-family:'Montserrat';font-weight:800;font-size:.68rem;color:#fff;flex-shrink:0;}
+.user-chip .un{font-size:.78rem;font-weight:600;color:var(--txt);white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis;}
+.icon-btn{position:relative;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.04);
+  border:1px solid var(--bord2);color:var(--mut2);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .18s;flex-shrink:0;}
+.icon-btn:hover{color:var(--txt);background:rgba(255,255,255,.09);border-color:rgba(59,130,246,.35);}
+.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.bell-badge{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-family:'Montserrat';
+  font-size:.6rem;font-weight:800;min-width:16px;height:16px;border-radius:50px;display:flex;align-items:center;
+  justify-content:center;padding:0 3px;border:2px solid var(--bg2);}
+.notif-panel{position:fixed;top:72px;right:1rem;width:340px;max-width:92vw;max-height:70vh;overflow-y:auto;
+  background:var(--card2);border:1px solid var(--bord2);border-radius:16px;box-shadow:0 24px 60px -12px rgba(0,0,0,.7);
+  z-index:2000;opacity:0;pointer-events:none;transform:translateY(-8px) scale(.98);transition:all .18s;}
+.notif-panel.open{opacity:1;pointer-events:all;transform:translateY(0) scale(1);}
+.notif-hd{padding:.9rem 1rem;border-bottom:1px solid var(--bord);font-family:'Montserrat';font-weight:800;
+  font-size:.82rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card2);}
+.notif-item{padding:.85rem 1rem;border-bottom:1px solid var(--bord);}
+.notif-item:last-child{border-bottom:none;}
+.notif-item.unread{background:rgba(59,130,246,.06);}
+.notif-item .nt{font-size:.82rem;font-weight:700;margin-bottom:.2rem;display:flex;align-items:center;gap:.4rem}
+.notif-item .nb{font-size:.78rem;color:var(--mut2);line-height:1.5;}
+.notif-item .nd{font-size:.65rem;color:var(--mut);margin-top:.35rem;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.unread-dot{width:6px;height:6px;border-radius:50%;background:var(--primary2);flex-shrink:0;}
 .btn{padding:.48rem 1.1rem;border-radius:7px;font-family:'Montserrat';font-weight:700;
   font-size:.8rem;cursor:pointer;transition:all .18s;border:none;letter-spacing:.15px;}
 .btn-primary{background:var(--grad);color:#fff;}
@@ -44,7 +75,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:999;height:60px;padding:0 1.5rem
 .btn-sm{padding:.3rem .75rem;font-size:.73rem;}
 .btn-full{width:100%;padding:.78rem;font-size:.88rem;}
 .btn-xs{padding:.18rem .5rem;font-size:.67rem;}
-.hero{min-height:100vh;padding-top:60px;position:relative;overflow:hidden;
+.hero{min-height:100vh;padding-top:64px;position:relative;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
 .hero-bg{position:absolute;inset:0;
   background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,.12) 0%,transparent 60%),
@@ -127,9 +158,9 @@ h1.hero-h1 span{background:var(--grad);-webkit-background-clip:text;-webkit-text
 .divid::before,.divid::after{content:'';flex:1;height:1px;background:var(--bord);}
 .auth-sw{text-align:center;color:var(--mut2);font-size:.8rem;margin-top:.85rem;}
 .auth-sw a{color:var(--primary2);cursor:pointer;font-weight:600;}
-.dash-layout{display:flex;min-height:100vh;padding-top:60px;}
+.dash-layout{display:flex;min-height:100vh;padding-top:64px;}
 .dash-sb{width:210px;background:var(--bg2);border-right:1px solid var(--bord);
-  padding:1.2rem 0;position:fixed;top:60px;left:0;bottom:0;overflow-y:auto;z-index:100;}
+  padding:1.2rem 0;position:fixed;top:64px;left:0;bottom:0;overflow-y:auto;z-index:100;}
 .sb-sec{padding:.28rem 1.2rem;font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-top:.65rem;font-weight:700;}
 .sb-i{display:flex;align-items:center;gap:.55rem;padding:.65rem 1.2rem;cursor:pointer;
   color:var(--mut2);font-size:.83rem;font-weight:500;transition:all .18s;border-left:2px solid transparent;}
@@ -186,7 +217,7 @@ h1.hero-h1 span{background:var(--grad);-webkit-background-clip:text;-webkit-text
 .tx-a.pos{color:var(--green);}
 .tx-a.neg{color:var(--primary2);}
 /* ADMIN TABS FOR MOBILE */
-.admin-mob-tabs{display:none;position:fixed;top:60px;left:0;right:0;z-index:998;
+.admin-mob-tabs{display:none;position:fixed;top:64px;left:0;right:0;z-index:998;
   background:var(--bg2);border-bottom:1px solid var(--bord);
   padding:.45rem .5rem;gap:.3rem;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;}
 .admin-mob-tabs::-webkit-scrollbar{display:none;}
@@ -212,17 +243,17 @@ h1.hero-h1 span{background:var(--grad);-webkit-background-clip:text;-webkit-text
 .ak-l{color:var(--mut2);font-size:.59rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.28rem;font-weight:700;}
 .ak-v{font-family:'Montserrat';font-size:1.5rem;font-weight:800;}
 .abs{display:flex;gap:.28rem;flex-wrap:wrap;}
-.co-wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem;padding-top:calc(60px + 1.8rem);}
+.co-wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem;padding-top:calc(64px + 1.8rem);}
 .co-grid{display:grid;grid-template-columns:1fr 270px;gap:1.3rem;}
 .co-title{font-family:'Montserrat';font-size:1.3rem;font-weight:800;margin-bottom:1.3rem;grid-column:1/-1;}
-.csum{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:1.2rem;height:fit-content;position:sticky;top:74px;}
+.csum{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:1.2rem;height:fit-content;position:sticky;top:78px;}
 .csum-t{font-size:.64rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut2);margin-bottom:.85rem;}
 .csum-row{display:flex;justify-content:space-between;padding:.35rem 0;font-size:.82rem;color:var(--mut2);}
 .csum-tot{display:flex;justify-content:space-between;border-top:1px solid var(--bord);margin-top:.45rem;padding-top:.7rem;font-family:'Montserrat';font-weight:800;font-size:.94rem;}
 .wbb{background:linear-gradient(135deg,rgba(34,197,94,.06),rgba(34,197,94,.03));border:1px solid rgba(34,197,94,.16);border-radius:10px;padding:.85rem;margin-bottom:.9rem;}
 .wbb-l{font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut2);margin-bottom:.15rem;}
 .wbb-v{font-family:'Montserrat';font-size:1.15rem;font-weight:800;color:var(--green);}
-.deliv-wrap{max-width:520px;margin:0 auto;padding:4rem 1.5rem;padding-top:calc(60px + 3rem);text-align:center;}
+.deliv-wrap{max-width:520px;margin:0 auto;padding:4rem 1.5rem;padding-top:calc(64px + 3rem);text-align:center;}
 .deliv-icon{font-size:3.5rem;margin-bottom:.85rem;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;}
 @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 .deliv-t{font-family:'Montserrat';font-size:1.6rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.3rem;}
@@ -295,14 +326,25 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
 </head>
 <body>
 
+<!-- BOOT OVERLAY: hides the page until we know if the visitor is logged in, so a reload never flashes the logged-out nav before restoring the session -->
+<div id="appBoot" style="position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;transition:opacity .25s">
+  <div style="display:flex;align-items:center;gap:.5rem;font-family:'Montserrat';font-size:1.3rem;font-weight:800;color:var(--txt)">
+    <div style="width:30px;height:30px;border-radius:9px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;color:#fff">L</div>
+    Logify Hub
+  </div>
+  <div class="spin"></div>
+</div>
+
 <!-- NAV -->
 <nav id="main-nav">
   <div class="logo" onclick="go('home')"><div class="logo-dot"></div> Logify Hub</div>
   <div class="nav-links">
     <a id="navLogin" onclick="go('login')">Login</a>
     <button class="btn btn-primary btn-sm" id="navSignup" onclick="go('register')">Sign Up</button>
-    <button class="btn btn-ghost btn-sm" id="navLogout" style="display:none" onclick="doLogout()">Logout</button>
+    <span id="navBellWrap" style="display:none"></span>
+    <span id="navChipWrap" style="display:none"></span>
     <a id="navDash" style="display:none" onclick="go('dashboard')">Dashboard</a>
+    <button class="btn btn-ghost btn-sm" id="navLogout" style="display:none" onclick="doLogout()">Logout</button>
   </div>
 </nav>
 <button class="back-fab" id="backFab" onclick="goBack()">← Back</button>
@@ -382,10 +424,12 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
     <div class="logo" onclick="go('home')"><div class="logo-dot"></div> Logify Hub</div>
     <div class="nav-links">
       <a onclick="go('dashboard')">Dashboard</a>
+      <span id="navBellWrap2"></span>
+      <span id="navChipWrap2"></span>
       <button class="btn btn-ghost btn-sm" onclick="doLogout()">Logout</button>
     </div>
   </nav>
-  <div style="padding-top:60px">
+  <div style="padding-top:64px">
     <div class="store-topbar">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
         <div>
@@ -451,8 +495,9 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
   <nav style="z-index:1000">
     <div class="logo"><div class="logo-dot"></div> Logify Hub</div>
     <div class="nav-links">
-      <a onclick="go('store')">Store</a>
-      <span style="color:var(--mut2);font-size:.8rem" id="dwelcome">👤 User</span>
+      <a class="hide" onclick="go('store')">Store</a>
+      <span id="navBellWrap3"></span>
+      <span id="navChipWrap3"></span>
       <button class="btn btn-ghost btn-sm" onclick="doLogout()">Logout</button>
     </div>
   </nav>
@@ -536,12 +581,8 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
           <div class="fg"><label>Amount Sent (₦)</label><input type="number" id="depAmt" placeholder="e.g. 5000" min="0"></div>
           <div class="fg"><label>Sender Name / Bank</label><input type="text" id="depSender" placeholder="e.g. GTBank - John Doe"></div>
           <div class="fg"><label>Transaction Reference (optional)</label><input type="text" id="depRef" placeholder="Reference or narration if shown"></div>
-          <div class="fg"><label>Upload Receipt / Screenshot</label><input type="file" id="depReceipt" accept="image/*,.pdf" onchange="previewReceipt(this)"></div>
-          <div id="depReceiptPreviewWrap" style="display:none;margin-bottom:.75rem">
-            <img id="depReceiptPreview" style="max-width:100%;max-height:160px;border-radius:8px;border:1px solid var(--bord)">
-          </div>
           <button class="btn btn-green btn-full" id="depSubmitBtn" style="border-radius:8px" onclick="submitDepositNotice()">📨 I've Made This Payment</button>
-          <p style="color:var(--mut2);font-size:.72rem;margin-top:.5rem">Attaching your receipt helps us confirm faster. We'll be notified immediately and your balance updates once approved.</p>
+          <p style="color:var(--mut2);font-size:.72rem;margin-top:.5rem">We'll be notified immediately and your balance updates once approved.</p>
         </div>
         <div class="panel"><div class="panel-t">Transaction History</div><div id="wtxlog"><p style="color:var(--mut2);font-size:.83rem">No transactions yet.</p></div></div>
       </div>
@@ -658,6 +699,7 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
     <div class="adm-tab" onclick="atab('ausr');setAdmTab(this)">👥 Users</div>
     <div class="adm-tab" onclick="atab('awal');setAdmTab(this)">💰 Deposits</div>
     <div class="adm-tab" onclick="atab('aprod');setAdmTab(this)">➕ Products</div>
+    <div class="adm-tab" onclick="atab('anotif');setAdmTab(this)">📢 Notify</div>
     <div class="adm-tab" onclick="atab('aset');setAdmTab(this)">⚙️ Settings</div>
   </div>
   <div class="dash-layout">
@@ -670,6 +712,7 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
       <div class="sb-i" onclick="atab('ausr');sOn(this)"><span class="ic">👥</span> Users</div>
       <div class="sb-i" onclick="atab('awal');sOn(this)"><span class="ic">💰</span> Deposits & Wallets</div>
       <div class="sb-i" onclick="atab('aprod');sOn(this)"><span class="ic">➕</span> Products</div>
+      <div class="sb-i" onclick="atab('anotif');sOn(this)"><span class="ic">📢</span> Notify Users</div>
       <div class="sb-div"></div>
       <div class="sb-i" onclick="atab('aset');sOn(this)"><span class="ic">⚙️</span> Settings</div>
       <div class="sb-i" onclick="go('home')"><span class="ic">🌐</span> View Site</div>
@@ -769,6 +812,30 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
         </div>
       </div>
 
+      <!-- NOTIFY USERS -->
+      <div id="anotif" class="asec">
+        <div class="dash-hd"><div><h1>Notify Users</h1><p>Send a message straight to a customer's dashboard bell</p></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:960px">
+          <div class="panel">
+            <div class="panel-t">Compose Message</div>
+            <div class="fg"><label>Send To</label>
+              <select id="notifTarget" onchange="document.getElementById('notifEmailFg').style.display=this.value==='one'?'':'none'">
+                <option value="all">All Users</option>
+                <option value="one">One User (by email)</option>
+              </select>
+            </div>
+            <div class="fg" id="notifEmailFg" style="display:none"><label>User Email</label><input type="email" id="notifEmail" placeholder="user@example.com"></div>
+            <div class="fg"><label>Title</label><input type="text" id="notifTitle" placeholder="e.g. Wallet credited"></div>
+            <div class="fg"><label>Message</label><textarea id="notifBody" placeholder="Write your message..."></textarea></div>
+            <button class="btn btn-primary" style="width:100%;border-radius:8px;padding:.7rem" onclick="sendNotification()">📢 Send Notification</button>
+          </div>
+          <div class="panel">
+            <div class="panel-t">Sent History</div>
+            <div id="adminNotifList" style="max-height:520px;overflow-y:auto"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- SETTINGS -->
       <div id="aset" class="asec">
         <div class="dash-hd"><div><h1>Settings</h1></div></div>
@@ -861,13 +928,18 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
   </div>
 </div>
 
+<!-- NOTIFICATION PANEL (shared, positioned near whichever bell was tapped) -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-hd"><span>🔔 Notifications</span><button class="btn btn-ghost btn-xs" onclick="closeNotifPanel()">✕</button></div>
+  <div id="notifList"><div style="padding:1.4rem 1rem;text-align:center;color:var(--mut2);font-size:.82rem">No notifications yet.</div></div>
+</div>
+
 <div id="toast"></div>
 <script>
 // ── Firebase Init ──
 (async()=>{
   const{initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
   const{getFirestore,doc,setDoc,getDoc,collection,getDocs,deleteDoc}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-  const{getStorage,ref,uploadBytes,getDownloadURL}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js');
   const app=initializeApp({
     apiKey:"AIzaSyALnbcOWMZxQ3S4sUB_vjl3GAxkUmsGI8o",
     authDomain:"logifyhub-6d127.firebaseapp.com",
@@ -877,10 +949,8 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
     appId:"1:400535870848:web:8b35105361ee57f1afb565"
   });
   const db=getFirestore(app);
-  const storage=getStorage(app);
   window.db=db;window.fsDoc=doc;window.fsSet=setDoc;window.fsGet=getDoc;
   window.fsColl=collection;window.fsGetDocs=getDocs;window.fsDel=deleteDoc;
-  window.stRef=ref;window.stUpload=uploadBytes;window.stGetURL=getDownloadURL;window.storageObj=storage;
   window.fbReady=true;
 })();
 
@@ -927,16 +997,8 @@ async function fbSaveProduct(p){if(!window.db)return;try{await window.fsSet(wind
 async function fbDelProduct(id){if(!window.db)return;try{await window.fsDel(window.fsDoc(window.db,'lgf_products',String(id)));}catch(e){console.error(e);}}
 async function fbDepositRequests(){if(!window.db)return[];try{return(await window.fsGetDocs(window.fsColl(window.db,'lgf_deposit_requests'))).docs.map(d=>({id:d.id,...d.data()}));}catch{return[];}}
 async function fbSaveDepositRequest(r){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_deposit_requests',String(r.id)),r);}catch(e){console.error(e);}}
-async function fbUploadReceipt(file,reqId){
-  if(!window.storageObj||!file)return null;
-  try{
-    const path='receipts/'+reqId+'-'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9.]/g,'_');
-    const r=window.stRef(window.storageObj,path);
-    await window.stUpload(r,file);
-    return await window.stGetURL(r);
-  }catch(e){console.error('Receipt upload failed:',e);return null;}
-}
-
+async function fbNotifications(){if(!window.db)return[];try{return(await window.fsGetDocs(window.fsColl(window.db,'lgf_notifications'))).docs.map(d=>({id:d.id,...d.data()}));}catch{return[];}}
+async function fbSaveNotification(n){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_notifications',String(n.id)),n);}catch(e){console.error(e);}}
 // ── EmailJS (optional email alerts for payment notices) ──
 async function ejLoad(){
   if(ejLoaded||!EJ_CFG.pubKey)return;
@@ -964,21 +1026,27 @@ async function ejNotify(params){
 
 // ── Session ──
 window.addEventListener('load',async()=>{
-  const s=localStorage.getItem('lgf_s');
-  await fbWait();
-  const cfg=await fbGetAdmin();
-  if(cfg.payAccount)PAY_ACCOUNT=cfg.payAccount;
-  if(cfg.emailjs)EJ_CFG=cfg.emailjs;
-  PRODUCTS=await fbProducts();
-  document.getElementById('hstProds').textContent=PRODUCTS.length;
-  if(!s)return;
-  if(s==='admin'){CU='admin';go('admin');await loadStats();return;}
-  const users=await fbUsers();
-  const u=users.find(x=>x.email===s);
-  if(u&&u.status!=='banned'){
-    DB.users=users;DB.orders=await fbOrders();
-    CU=u;await loadDash(u);go('dashboard');
-  }else{localStorage.removeItem('lgf_s');}
+  const boot=document.getElementById('appBoot');
+  try{
+    const s=localStorage.getItem('lgf_s');
+    await fbWait();
+    const cfg=await fbGetAdmin();
+    if(cfg.payAccount)PAY_ACCOUNT=cfg.payAccount;
+    if(cfg.emailjs)EJ_CFG=cfg.emailjs;
+    PRODUCTS=await fbProducts();
+    document.getElementById('hstProds').textContent=PRODUCTS.length;
+    if(!s){updateNavBtns();return;}
+    if(s==='admin'){CU='admin';go('admin');await loadStats();return;}
+    const users=await fbUsers();
+    const u=users.find(x=>x.email===s);
+    if(u&&u.status!=='banned'){
+      DB.users=users;DB.orders=await fbOrders();
+      CU=u;await loadDash(u);go('dashboard');
+      await loadNotifBell();
+    }else{localStorage.removeItem('lgf_s');updateNavBtns();}
+  }finally{
+    if(boot){boot.style.opacity='0';setTimeout(()=>boot.remove(),250);}
+  }
 });
 
 // ── Navigation ──
@@ -1009,6 +1077,76 @@ function updateNavBtns(){
   const l=CU&&CU!=='admin';
   ['navLogin','navSignup'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=l?'none':'';});
   ['navLogout','navDash'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=l?'':'none';});
+  ['navBellWrap','navChipWrap'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=l?'inline-flex':'none';});
+  if(l)renderUserChips();
+}
+
+// ── User chip + notification bell (rendered into every nav instance) ──
+function initials(name){
+  if(!name)return'?';
+  const p=name.trim().split(/\s+/);
+  return((p[0]?.[0]||'')+(p[1]?.[0]||'')).toUpperCase()||'?';
+}
+function renderUserChips(){
+  if(!CU||CU==='admin')return;
+  const chipHTML=`<div class="user-chip"><div class="av">${initials(CU.name)}</div><div class="un">${(CU.name||'').split(' ')[0]}</div></div>`;
+  ['navChipWrap','navChipWrap2','navChipWrap3'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.display='inline-flex';e.innerHTML=chipHTML;}});
+  renderBells();
+}
+function bellHTML(){
+  const n=(unreadNotifCount()>0)?`<span class="bell-badge">${unreadNotifCount()>9?'9+':unreadNotifCount()}</span>`:'';
+  return`<button class="icon-btn" onclick="toggleNotifPanel(event)" aria-label="Notifications">
+    <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>${n}
+  </button>`;
+}
+function renderBells(){
+  ['navBellWrap','navBellWrap2','navBellWrap3'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.display='inline-flex';e.innerHTML=bellHTML();}});
+}
+let NOTIFS=[];
+function unreadNotifCount(){
+  if(!CU||CU==='admin')return 0;
+  const read=new Set(CU.readNotifs||[]);
+  return NOTIFS.filter(n=>(n.uid==='all'||n.uid===CU.id)&&!read.has(n.id)).length;
+}
+async function loadNotifBell(){
+  if(!CU||CU==='admin')return;
+  NOTIFS=await fbNotifications();
+  renderUserChips();
+}
+function toggleNotifPanel(e){
+  e.stopPropagation();
+  const p=document.getElementById('notifPanel');
+  if(p.classList.contains('open')){closeNotifPanel();return;}
+  renderNotifList();
+  p.classList.add('open');
+  setTimeout(()=>document.addEventListener('click',outsideNotifClick),0);
+}
+function outsideNotifClick(e){
+  const p=document.getElementById('notifPanel');
+  if(p&&!p.contains(e.target)){closeNotifPanel();}
+}
+function closeNotifPanel(){
+  document.getElementById('notifPanel').classList.remove('open');
+  document.removeEventListener('click',outsideNotifClick);
+}
+async function renderNotifList(){
+  if(!CU||CU==='admin')return;
+  const mine=NOTIFS.filter(n=>n.uid==='all'||n.uid===CU.id).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  const read=new Set(CU.readNotifs||[]);
+  const list=document.getElementById('notifList');
+  if(!mine.length){list.innerHTML='<div style="padding:1.4rem 1rem;text-align:center;color:var(--mut2);font-size:.82rem">No notifications yet.</div>';return;}
+  list.innerHTML=mine.map(n=>`
+    <div class="notif-item ${read.has(n.id)?'':'unread'}">
+      <div class="nt">${!read.has(n.id)?'<span class="unread-dot"></span>':''}${n.title||'Notice'}</div>
+      <div class="nb">${n.body||''}</div>
+      <div class="nd">${n.date||''}</div>
+    </div>`).join('');
+  const newRead=mine.map(n=>n.id).filter(id=>!read.has(id));
+  if(newRead.length){
+    CU.readNotifs=[...(CU.readNotifs||[]),...newRead];
+    await fbSaveUser(CU);
+    renderBells();
+  }
 }
 function epw(id,btn){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';}
 function mobOn(idx){document.querySelectorAll('.mob-btn').forEach((b,i)=>b.classList.toggle('on',i===idx));}
@@ -1034,7 +1172,7 @@ async function doLogin(){
   CU=u;localStorage.setItem('lgf_s',e);
   DB.orders=await fbOrders();
   btn.textContent='Login';btn.disabled=false;
-  await loadDash(u);go('dashboard');
+  await loadDash(u);go('dashboard');await loadNotifBell();
 }
 
 async function doRegister(){
@@ -1057,12 +1195,13 @@ async function doRegister(){
   localStorage.setItem('lgf_s',e);
   DB.orders=await fbOrders();
   btn.textContent='Create Account →';btn.disabled=false;
-  await loadDash(u);go('dashboard');
+  await loadDash(u);go('dashboard');await loadNotifBell();
   toast('Welcome to Logify Hub! 🎉');
 }
 
 function doLogout(){
   CU=null;localStorage.removeItem('lgf_s');
+  NOTIFS=[];closeNotifPanel();
   navHist=[];stopWalletRefresh();go('home');updateNavBtns();
 }
 
@@ -1209,47 +1348,27 @@ function copyAcctNum(){
   });
 }
 
-function previewReceipt(inp){
-  const wrap=document.getElementById('depReceiptPreviewWrap');
-  const img=document.getElementById('depReceiptPreview');
-  const f=inp.files&&inp.files[0];
-  if(!f||!f.type.startsWith('image/')){wrap.style.display='none';return;}
-  const reader=new FileReader();
-  reader.onload=e=>{img.src=e.target.result;wrap.style.display='block';};
-  reader.readAsDataURL(f);
-}
-
 async function submitDepositNotice(){
   if(!CU||CU==='admin'){toast('Login required.');return;}
   const amt=parseFloat(document.getElementById('depAmt').value);
   const sender=document.getElementById('depSender').value.trim();
   const ref=document.getElementById('depRef').value.trim();
-  const fileInp=document.getElementById('depReceipt');
-  const file=fileInp.files&&fileInp.files[0];
   if(!amt||amt<=0){toast('Enter the amount you sent.');return;}
   if(!sender){toast('Enter the sender name or bank.');return;}
   const btn=document.getElementById('depSubmitBtn');
-  btn.disabled=true;btn.textContent=file?'Uploading receipt...':'Sending...';
+  btn.disabled=true;btn.textContent='Sending...';
   const id=gid();
-  let receiptUrl=null;
-  if(file){
-    receiptUrl=await fbUploadReceipt(file,id);
-    if(!receiptUrl)toast('⚠️ Receipt upload failed, but your notice will still be sent.');
-  }
-  const req={id,uid:CU.id,name:CU.name,email:CU.email,amount:amt,sender,ref,receiptUrl:receiptUrl||null,status:'pending',date:now(),time:new Date().toISOString()};
+  const req={id,uid:CU.id,name:CU.name,email:CU.email,amount:amt,sender,ref,status:'pending',date:now(),time:new Date().toISOString()};
   await fbSaveDepositRequest(req);
   document.getElementById('depAmt').value='';
   document.getElementById('depSender').value='';
   document.getElementById('depRef').value='';
-  fileInp.value='';
-  document.getElementById('depReceiptPreviewWrap').style.display='none';
   btn.disabled=false;btn.textContent='📨 I\'ve Made This Payment';
   toast('✅ Payment notice sent! We\'ll review and credit your wallet soon.');
   ejNotify({
     customer_name:CU.name,customer_email:CU.email,
     amount:fmt(amt),sender_info:sender,reference:ref||'—',
-    receipt_url:receiptUrl||'No receipt uploaded',
-    message:'New payment notice from '+CU.name+' ('+CU.email+') for '+fmt(amt)+(receiptUrl?' — Receipt: '+receiptUrl:' — No receipt uploaded')
+    message:'New payment notice from '+CU.name+' ('+CU.email+') for '+fmt(amt)
   });
 }
 
@@ -1399,6 +1518,7 @@ function atab(id){
   if(id==='ausr')rausr();
   if(id==='aprod')renderAdminProdList();
   if(id==='awal')renderDepReqs();
+  if(id==='anotif')renderAdminNotifList();
   if(id==='aset')loadSettingsUI();
   window.scrollTo(0,0);
 }
@@ -1576,7 +1696,6 @@ async function renderDepReqs(){
         <div style="flex:1">
           <div class="tx-desc">${r.name} <span style="color:var(--mut2);font-weight:400">(${r.email})</span></div>
           <div class="tx-date">${fmt(r.amount)} · ${r.sender||''}${r.ref?' · Ref: '+r.ref:''} · ${r.date||''}</div>
-          ${r.receiptUrl?`<a href="${r.receiptUrl}" target="_blank" style="display:inline-block;margin-top:.35rem;font-size:.7rem;color:var(--primary2);font-weight:600">🧾 View Receipt →</a>`:`<div style="font-size:.68rem;color:var(--mut2);margin-top:.3rem">No receipt attached</div>`}
         </div>
       </div>
       <div class="abs">
@@ -1629,6 +1748,47 @@ async function creditUserWallet(){
   document.getElementById('creditAmt').value='';
   document.getElementById('creditNote').value='';
   toast('✅ '+fmt(amt)+' added to '+u.name+'\'s wallet!');
+}
+
+// ── Notify Users ──
+async function sendNotification(){
+  const target=document.getElementById('notifTarget').value;
+  const title=document.getElementById('notifTitle').value.trim();
+  const body=document.getElementById('notifBody').value.trim();
+  if(!title||!body){toast('Enter a title and message.');return;}
+  let uid='all';
+  if(target==='one'){
+    const email=document.getElementById('notifEmail').value.trim().toLowerCase();
+    if(!email){toast('Enter the user\'s email.');return;}
+    const users=await fbUsers();
+    const u=users.find(x=>x.email===email);
+    if(!u){toast('User not found. Check email.');return;}
+    uid=u.id;
+  }
+  const n={id:gid(),uid,title,body,date:now(),time:new Date().toISOString()};
+  await fbSaveNotification(n);
+  document.getElementById('notifTitle').value='';
+  document.getElementById('notifBody').value='';
+  document.getElementById('notifEmail').value='';
+  toast('✅ Notification sent!');
+  renderAdminNotifList();
+}
+async function renderAdminNotifList(){
+  const list=document.getElementById('adminNotifList');
+  list.innerHTML='<p style="color:var(--mut2);font-size:.82rem">Loading...</p>';
+  const notifs=(await fbNotifications()).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  if(!notifs.length){list.innerHTML='<p style="color:var(--mut2);font-size:.82rem">No notifications sent yet.</p>';return;}
+  list.innerHTML=notifs.map(n=>`
+    <div class="tx-row" style="align-items:flex-start">
+      <div class="tx-l" style="flex:1">
+        <div class="tx-ico" style="background:rgba(59,130,246,.1)">📢</div>
+        <div style="flex:1">
+          <div class="tx-desc">${n.title}</div>
+          <div style="font-size:.76rem;color:var(--mut2);margin:.15rem 0">${n.body}</div>
+          <div class="tx-date">${n.uid==='all'?'All Users':'Single User'} · ${n.date||''}</div>
+        </div>
+      </div>
+    </div>`).join('');
 }
 
 // ── Products Admin ──
