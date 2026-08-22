@@ -536,8 +536,12 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
           <div class="fg"><label>Amount Sent (₦)</label><input type="number" id="depAmt" placeholder="e.g. 5000" min="0"></div>
           <div class="fg"><label>Sender Name / Bank</label><input type="text" id="depSender" placeholder="e.g. GTBank - John Doe"></div>
           <div class="fg"><label>Transaction Reference (optional)</label><input type="text" id="depRef" placeholder="Reference or narration if shown"></div>
-          <button class="btn btn-green btn-full" style="border-radius:8px" onclick="submitDepositNotice()">📨 I've Made This Payment</button>
-          <p style="color:var(--mut2);font-size:.72rem;margin-top:.5rem">We'll be notified and review it shortly. Your balance updates once approved.</p>
+          <div class="fg"><label>Upload Receipt / Screenshot</label><input type="file" id="depReceipt" accept="image/*,.pdf" onchange="previewReceipt(this)"></div>
+          <div id="depReceiptPreviewWrap" style="display:none;margin-bottom:.75rem">
+            <img id="depReceiptPreview" style="max-width:100%;max-height:160px;border-radius:8px;border:1px solid var(--bord)">
+          </div>
+          <button class="btn btn-green btn-full" id="depSubmitBtn" style="border-radius:8px" onclick="submitDepositNotice()">📨 I've Made This Payment</button>
+          <p style="color:var(--mut2);font-size:.72rem;margin-top:.5rem">Attaching your receipt helps us confirm faster. We'll be notified immediately and your balance updates once approved.</p>
         </div>
         <div class="panel"><div class="panel-t">Transaction History</div><div id="wtxlog"><p style="color:var(--mut2);font-size:.83rem">No transactions yet.</p></div></div>
       </div>
@@ -582,9 +586,7 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
     <div class="co-grid">
       <div>
         <div class="panel" style="margin-bottom:1rem">
-          <div class="panel-t">Your Details</div>
-          <div class="fg"><label>Full Name</label><input type="text" id="cn" placeholder="Your full name"></div>
-          <div class="fg"><label>Email</label><input type="email" id="ce" placeholder="you@example.com"></div>
+          <div class="panel-t">Order Options</div>
           <div class="fg"><label>Quantity</label>
             <select id="cq" onchange="uqty()">
               <option value="1">1</option><option value="2">2</option>
@@ -865,6 +867,7 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
 (async()=>{
   const{initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
   const{getFirestore,doc,setDoc,getDoc,collection,getDocs,deleteDoc}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+  const{getStorage,ref,uploadBytes,getDownloadURL}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js');
   const app=initializeApp({
     apiKey:"AIzaSyALnbcOWMZxQ3S4sUB_vjl3GAxkUmsGI8o",
     authDomain:"logifyhub-6d127.firebaseapp.com",
@@ -874,8 +877,10 @@ footer{background:var(--bg2);border-top:1px solid var(--bord);padding:2rem 1.5re
     appId:"1:400535870848:web:8b35105361ee57f1afb565"
   });
   const db=getFirestore(app);
+  const storage=getStorage(app);
   window.db=db;window.fsDoc=doc;window.fsSet=setDoc;window.fsGet=getDoc;
   window.fsColl=collection;window.fsGetDocs=getDocs;window.fsDel=deleteDoc;
+  window.stRef=ref;window.stUpload=uploadBytes;window.stGetURL=getDownloadURL;window.storageObj=storage;
   window.fbReady=true;
 })();
 
@@ -922,6 +927,15 @@ async function fbSaveProduct(p){if(!window.db)return;try{await window.fsSet(wind
 async function fbDelProduct(id){if(!window.db)return;try{await window.fsDel(window.fsDoc(window.db,'lgf_products',String(id)));}catch(e){console.error(e);}}
 async function fbDepositRequests(){if(!window.db)return[];try{return(await window.fsGetDocs(window.fsColl(window.db,'lgf_deposit_requests'))).docs.map(d=>({id:d.id,...d.data()}));}catch{return[];}}
 async function fbSaveDepositRequest(r){if(!window.db)return;try{await window.fsSet(window.fsDoc(window.db,'lgf_deposit_requests',String(r.id)),r);}catch(e){console.error(e);}}
+async function fbUploadReceipt(file,reqId){
+  if(!window.storageObj||!file)return null;
+  try{
+    const path='receipts/'+reqId+'-'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9.]/g,'_');
+    const r=window.stRef(window.storageObj,path);
+    await window.stUpload(r,file);
+    return await window.stGetURL(r);
+  }catch(e){console.error('Receipt upload failed:',e);return null;}
+}
 
 // ── EmailJS (optional email alerts for payment notices) ──
 async function ejLoad(){
@@ -1195,23 +1209,47 @@ function copyAcctNum(){
   });
 }
 
+function previewReceipt(inp){
+  const wrap=document.getElementById('depReceiptPreviewWrap');
+  const img=document.getElementById('depReceiptPreview');
+  const f=inp.files&&inp.files[0];
+  if(!f||!f.type.startsWith('image/')){wrap.style.display='none';return;}
+  const reader=new FileReader();
+  reader.onload=e=>{img.src=e.target.result;wrap.style.display='block';};
+  reader.readAsDataURL(f);
+}
+
 async function submitDepositNotice(){
   if(!CU||CU==='admin'){toast('Login required.');return;}
   const amt=parseFloat(document.getElementById('depAmt').value);
   const sender=document.getElementById('depSender').value.trim();
   const ref=document.getElementById('depRef').value.trim();
+  const fileInp=document.getElementById('depReceipt');
+  const file=fileInp.files&&fileInp.files[0];
   if(!amt||amt<=0){toast('Enter the amount you sent.');return;}
   if(!sender){toast('Enter the sender name or bank.');return;}
-  const req={id:gid(),uid:CU.id,name:CU.name,email:CU.email,amount:amt,sender,ref,status:'pending',date:now(),time:new Date().toISOString()};
+  const btn=document.getElementById('depSubmitBtn');
+  btn.disabled=true;btn.textContent=file?'Uploading receipt...':'Sending...';
+  const id=gid();
+  let receiptUrl=null;
+  if(file){
+    receiptUrl=await fbUploadReceipt(file,id);
+    if(!receiptUrl)toast('⚠️ Receipt upload failed, but your notice will still be sent.');
+  }
+  const req={id,uid:CU.id,name:CU.name,email:CU.email,amount:amt,sender,ref,receiptUrl:receiptUrl||null,status:'pending',date:now(),time:new Date().toISOString()};
   await fbSaveDepositRequest(req);
   document.getElementById('depAmt').value='';
   document.getElementById('depSender').value='';
   document.getElementById('depRef').value='';
+  fileInp.value='';
+  document.getElementById('depReceiptPreviewWrap').style.display='none';
+  btn.disabled=false;btn.textContent='📨 I\'ve Made This Payment';
   toast('✅ Payment notice sent! We\'ll review and credit your wallet soon.');
   ejNotify({
     customer_name:CU.name,customer_email:CU.email,
     amount:fmt(amt),sender_info:sender,reference:ref||'—',
-    message:'New payment notice from '+CU.name+' ('+CU.email+') for '+fmt(amt)
+    receipt_url:receiptUrl||'No receipt uploaded',
+    message:'New payment notice from '+CU.name+' ('+CU.email+') for '+fmt(amt)+(receiptUrl?' — Receipt: '+receiptUrl:' — No receipt uploaded')
   });
 }
 
@@ -1289,8 +1327,6 @@ function openCheckout(p){
   document.getElementById('cq').value='1';
   document.getElementById('cqd').textContent='1';
   document.getElementById('ctot').textContent=fmt(CP.price);
-  document.getElementById('cn').value=CU?.name||'';
-  document.getElementById('ce').value=CU?.email||'';
   renderPayAccountUI();
   loadWallet();
   go('checkout');
@@ -1540,6 +1576,7 @@ async function renderDepReqs(){
         <div style="flex:1">
           <div class="tx-desc">${r.name} <span style="color:var(--mut2);font-weight:400">(${r.email})</span></div>
           <div class="tx-date">${fmt(r.amount)} · ${r.sender||''}${r.ref?' · Ref: '+r.ref:''} · ${r.date||''}</div>
+          ${r.receiptUrl?`<a href="${r.receiptUrl}" target="_blank" style="display:inline-block;margin-top:.35rem;font-size:.7rem;color:var(--primary2);font-weight:600">🧾 View Receipt →</a>`:`<div style="font-size:.68rem;color:var(--mut2);margin-top:.3rem">No receipt attached</div>`}
         </div>
       </div>
       <div class="abs">
