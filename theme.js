@@ -1,4 +1,4 @@
-// Logify Hub light redesign
+// Logify Hub light redesign 
 (function () {
   const css = `
   :root{--bg:#f4f8fd;--bg2:#fff;--card:#fff;--card2:#fff;--bord:#e3e9f2;--bord2:#cfd8e6;
