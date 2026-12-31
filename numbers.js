@@ -105,6 +105,16 @@
   };
   $('vnCountry').onchange = $('vnService').onchange = showPrice;
 
+  // Load every 5sim country; the four above stay if this fails
+  client.functions.invoke('countries').then(({ data, error }) => {
+    if (error || !data) return;
+    for (const [key, name] of Object.entries(data)) if (!countries[key]) countries[key] = name;
+    const select = $('vnCountry'), current = select.value;
+    select.innerHTML = options(Object.fromEntries(Object.entries(countries).sort((x, y) => x[1].localeCompare(y[1]))));
+    select.value = current;
+    draw();
+  });
+
   window.openNumbers = function () {
     if (!CU || CU === 'admin') { go('login'); toast('Please login first.'); return; }
     orders = []; draw(); go('numbers'); showPrice(); refresh();
