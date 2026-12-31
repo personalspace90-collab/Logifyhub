@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   button(drawer, 'Dashboard', () => dash('dhome'));
   button(drawer, 'Store', () => go('store'));
   button(drawer, 'Virtual numbers', () => window.openNumbers && openNumbers());
+  button(drawer, 'Gift Shop', () => window.openGifts && openGifts());
   button(drawer, 'My orders', () => dash('dorders'));
   label('Account');
   button(drawer, 'Wallet and funding', () => dash('dwallet'));
