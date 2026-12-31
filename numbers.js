@@ -7,6 +7,15 @@
   const countries = { usa: 'United States', england: 'United Kingdom', canada: 'Canada', nigeria: 'Nigeria' };
   const services = { whatsapp: 'WhatsApp', telegram: 'Telegram', google: 'Google', other: 'Other' };
   const options = map => Object.entries(map).map(([v, t]) => `<option value="${v}" style="background:#1a1a1d">${t}</option>`).join('');
+  // United States appears as two lines
+  const countryOptions = () => options(Object.fromEntries(Object.entries(countries)
+    .sort((x, y) => (y[0] === 'usa') - (x[0] === 'usa') || x[1].localeCompare(y[1]))
+    .flatMap(([k, t]) => k === 'usa' ? [['usa:1', t + ' Line 1'], ['usa:2', t + ' Line 2']] : [[k, t]])));
+  const picked = () => {
+    const [country, line] = $('vnCountry').value.split(':');
+    return { country, line: Number(line || 0), service: $('vnService').value };
+  };
+  const serviceName = k => services[k] || k.charAt(0).toUpperCase() + k.slice(1);
   const safe = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
   const page = document.createElement('div');
@@ -17,7 +26,7 @@
       <h1 class="co-title" style="margin-bottom:.4rem">Virtual Numbers</h1>
       <p class="sec-sub">Temporary numbers for receiving one SMS code.</p>
       <div class="panel">
-        <div class="fg"><label for="vnCountry">Country</label><select id="vnCountry">${options(countries)}</select></div>
+        <div class="fg"><label for="vnCountry">Country</label><select id="vnCountry">${countryOptions()}</select></div>
         <div class="fg"><label for="vnService">Service</label><select id="vnService">${options(services)}</select></div>
         <button class="btn btn-primary btn-full" id="vnBuy" disabled>Checking price...</button>
         <p style="color:var(--mut2);font-size:.75rem;margin-top:.7rem">If no code arrives before the number expires, your money goes back to your wallet. Use only for lawful verification. Fraud or abuse leads to a ban.</p>
@@ -42,7 +51,7 @@
     const n = ++asked;
     price = 0; buy.disabled = true; buy.textContent = 'Checking price...';
     try {
-      const data = await api({ action: 'price', country: $('vnCountry').value, service: $('vnService').value });
+      const data = await api({ action: 'price', ...picked() });
       if (n !== asked) return;
       price = data.price; buy.disabled = busy; buy.textContent = 'Buy number for ' + fmt(price);
     } catch (e) {
@@ -54,7 +63,7 @@
     $('vnOrders').innerHTML = orders.map(o => `
       <div style="padding:.7rem 0;border-bottom:1px solid var(--bord)">
         <div style="display:flex;justify-content:space-between;gap:.5rem;font-size:.82rem">
-          <span>${safe(services[o.service] || o.service)}, ${safe(countries[o.country] || o.country)}</span><b>${fmt(o.price)}</b>
+          <span>${safe(serviceName(o.service))}, ${safe(countries[o.country] || o.country)}</span><b>${fmt(o.price)}</b>
         </div>
         ${o.phone ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.35rem">
           <b style="font-size:1.05rem">${safe(o.phone)}</b><button class="btn btn-ghost btn-xs" data-copy="${safe(o.phone)}">Copy</button></div>` : ''}
@@ -80,12 +89,12 @@
   }
 
   buy.onclick = () => {
-    const country = $('vnCountry').value, service = $('vnService').value;
-    conf('Buy this number?', `${services[service]}, ${countries[country]} for about ${fmt(price)} from your wallet.`, async () => {
+    const { country, line, service } = picked();
+    conf('Buy this number?', `${serviceName(service)}, ${countries[country]}${line ? ' Line ' + line : ''} for about ${fmt(price)} from your wallet.`, async () => {
       if (busy) return;
       busy = true; buy.disabled = true; buy.textContent = 'Getting your number...';
       try {
-        const { order } = await api({ action: 'buy', country, service });
+        const { order } = await api({ action: 'buy', country, line, service });
         toast('Number ready. Charged ' + fmt(order.price));
       } catch (e) { toast(e.message); }
       busy = false;
@@ -103,21 +112,34 @@
       await refresh(); loadWallet();
     }
   };
-  $('vnCountry').onchange = $('vnService').onchange = showPrice;
+  // Show every service 5sim has for the chosen country
+  let loaded = 0;
+  async function loadServices() {
+    const n = ++loaded, select = $('vnService'), current = select.value;
+    const { data } = await client.functions.invoke('countries', { body: { country: picked().country } });
+    if (n !== loaded) return;
+    if (Array.isArray(data) && data.length) {
+      select.innerHTML = options(Object.fromEntries(data.map(k => [k, serviceName(k)])));
+      select.value = data.includes(current) ? current : data.includes('whatsapp') ? 'whatsapp' : data[0];
+    }
+    showPrice();
+  }
+  $('vnCountry').onchange = () => { ++asked; buy.disabled = true; buy.textContent = 'Loading services...'; loadServices(); };
+  $('vnService').onchange = showPrice;
 
   // Load every 5sim country; the four above stay if this fails
   client.functions.invoke('countries').then(({ data, error }) => {
     if (error || !data) return;
     for (const [key, name] of Object.entries(data)) if (!countries[key]) countries[key] = name;
     const select = $('vnCountry'), current = select.value;
-    select.innerHTML = options(Object.fromEntries(Object.entries(countries).sort((x, y) => x[1].localeCompare(y[1]))));
+    select.innerHTML = countryOptions();
     select.value = current;
     draw();
   });
 
   window.openNumbers = function () {
     if (!CU || CU === 'admin') { go('login'); toast('Please login first.'); return; }
-    orders = []; draw(); go('numbers'); showPrice(); refresh();
+    orders = []; draw(); go('numbers'); loadServices(); refresh();
   };
 
   // Desktop sidebar link
