@@ -18,6 +18,7 @@
       ${field('gfName', 'Name')}
       <div class="fg"><label for="gfCat">Category</label><select id="gfCat"><option>Flowers</option><option>Rings</option><option>Cakes</option><option>Hampers</option></select></div>
       ${field('gfPrice', 'Price (₦)', 'type="number" min="1"')}
+      ${field('gfImg', 'Photo (JPG, PNG or WebP, under 5 MB)', 'type="file" accept="image/jpeg,image/png,image/webp"')}
       <button class="btn btn-primary btn-full" id="gfSave">Add gift</button>
     </div>
     <div class="panel" style="margin-top:1rem"><div class="panel-t">Gifts</div><div id="gfList"></div></div>
@@ -40,7 +41,7 @@
     const orders = await run(client.from('gift_orders').select('*').order('id', { ascending: false }).limit(50));
     $('gfAdd').style.display = admin() ? '' : 'none';
     $('gfForm').style.display = admin() ? 'none' : '';
-    $('gfList').innerHTML = gifts.map(g => `<div class="tx-row"><span>${safe(g.name)} <small>(${safe(g.category)})</small></span>
+    $('gfList').innerHTML = gifts.map(g => `<div class="tx-row">${g.image_url ? `<img src="${safe(g.image_url)}" alt="${safe(g.name)}" style="width:72px;height:72px;object-fit:cover;border-radius:10px;margin-right:.6rem">` : ''}<span style="flex:1">${safe(g.name)} <small>(${safe(g.category)})</small></span>
       <span><b>${fmt(g.price)}</b> ${admin() ? `<button class="btn btn-xs btn-red" data-hide="${g.id}">Remove</button>` : ''}</span></div>`).join('') || '<p>No gifts yet.</p>';
     $('gfGift').innerHTML = gifts.map(g => `<option value="${g.id}">${safe(g.name)}: ${fmt(g.price)}</option>`).join('');
     $('gfOrders').innerHTML = orders.map(o => `<div style="padding:.7rem 0;border-bottom:1px solid var(--bord);font-size:.82rem">
@@ -58,9 +59,20 @@
   $('gfSave').onclick = async () => {
     const name = $('gfName').value.trim(), price = Number($('gfPrice').value);
     if (!name || !(price > 0)) return toast('Enter a name and price.');
-    await run(client.from('gifts').insert({ name, price, category: $('gfCat').value }));
-    $('gfName').value = $('gfPrice').value = '';
-    load();
+    $('gfSave').disabled = true;
+    try {
+      let image_url = null;
+      const file = $('gfImg').files[0];
+      if (file) {
+        const path = Date.now() + '.' + file.type.split('/')[1];
+        await run(client.storage.from('gifts').upload(path, file));
+        image_url = client.storage.from('gifts').getPublicUrl(path).data.publicUrl;
+      }
+      await run(client.from('gifts').insert({ name, price, image_url, category: $('gfCat').value }));
+      $('gfName').value = $('gfPrice').value = $('gfImg').value = '';
+      load();
+    } catch (e) { console.error(e); }
+    $('gfSave').disabled = false;
   };
 
   $('gfBuy').onclick = () => {
@@ -101,4 +113,14 @@
   document.querySelector('#dashboard .dash-sb .sb-div')?.insertAdjacentHTML('beforebegin', '<div class="sb-i" onclick="openGifts()">Gift Shop</div>');
   document.querySelector('#adminMobTabs')?.insertAdjacentHTML('beforeend', '<div class="adm-tab" onclick="openGifts()">🎁 Gifts</div>');
   document.querySelector('#admin .dash-sb')?.insertAdjacentHTML('beforeend', '<div class="sb-i" onclick="openGifts()">🎁 Gifts</div>');
+
+  // theme.js builds its side menu after this file runs, so add the button once everything has loaded
+  window.addEventListener('load', () => {
+    const after = [...document.querySelectorAll('#thDrawer button')].find(b => b.textContent === 'Virtual numbers');
+    if (!after) return;
+    const b = document.createElement('button');
+    b.textContent = 'Gift Shop';
+    b.onclick = e => { e.stopPropagation(); document.body.classList.remove('th-open'); openGifts(); };
+    after.after(b);
+  });
 })();
