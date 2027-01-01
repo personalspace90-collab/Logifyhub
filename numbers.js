@@ -7,8 +7,11 @@
   const countries = { usa: 'United States', england: 'United Kingdom', canada: 'Canada', nigeria: 'Nigeria' };
   const services = { whatsapp: 'WhatsApp', telegram: 'Telegram', google: 'Google', other: 'Other' };
   const options = map => Object.entries(map).map(([v, t]) => `<option value="${v}" style="background:#1a1a1d">${t}</option>`).join('');
+  // 'usa' shows United States and Canada; 'global' shows everything else
+  let region = 'usa';
+  const inRegion = k => (k === 'usa' || k === 'canada') === (region === 'usa');
   // United States appears as two lines
-  const countryOptions = () => options(Object.fromEntries(Object.entries(countries)
+  const countryOptions = () => options(Object.fromEntries(Object.entries(countries).filter(([k]) => inRegion(k))
     .sort((x, y) => (y[0] === 'usa') - (x[0] === 'usa') || x[1].localeCompare(y[1]))
     .flatMap(([k, t]) => k === 'usa' ? [['usa:1', t + ' Line 1'], ['usa:2', t + ' Line 2']] : [[k, t]])));
   const picked = () => {
@@ -23,11 +26,14 @@
   page.className = 'page';
   page.innerHTML = `
     <div class="co-wrap" style="max-width:520px;padding-bottom:5rem">
-      <h1 class="co-title" style="margin-bottom:.4rem">Virtual Numbers</h1>
+      <h1 class="co-title" id="vnTitle" style="margin-bottom:.4rem">Virtual Numbers</h1>
       <p class="sec-sub">Temporary numbers for receiving one SMS code.</p>
+      <div style="display:flex;gap:.5rem;margin-bottom:.8rem"><button class="btn btn-ghost" id="vnUsa">USA &amp; Canada</button><button class="btn btn-ghost" id="vnGlobal">Global</button></div>
       <div class="panel">
         <div class="fg"><label for="vnCountry">Country</label><select id="vnCountry">${countryOptions()}</select></div>
-        <div class="fg"><label for="vnService">Service</label><select id="vnService">${options(services)}</select></div>
+        <div class="fg"><label>Choose the app</label><input id="vnSearch" placeholder="Search apps"></div>
+        <div id="vnApps" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:.8rem"></div>
+        <select id="vnService" style="display:none">${options(services)}</select>
         <button class="btn btn-primary btn-full" id="vnBuy" disabled>Checking price...</button>
         <p style="color:var(--mut2);font-size:.75rem;margin-top:.7rem">If no code arrives before the number expires, your money goes back to your wallet. Use only for lawful verification. Fraud or abuse leads to a ban.</p>
       </div>
@@ -122,6 +128,8 @@
       select.innerHTML = options(Object.fromEntries(data.map(k => [k, serviceName(k)])));
       select.value = data.includes(current) ? current : data.includes('whatsapp') ? 'whatsapp' : data[0];
     }
+    drawApps();
+    loadPrices();
     showPrice();
   }
   $('vnCountry').onchange = () => { ++asked; buy.disabled = true; buy.textContent = 'Loading services...'; loadServices(); };
@@ -133,22 +141,86 @@
     for (const [key, name] of Object.entries(data)) if (!countries[key]) countries[key] = name;
     const select = $('vnCountry'), current = select.value;
     select.innerHTML = countryOptions();
-    select.value = current;
+    if ([...select.options].some(o => o.value === current)) select.value = current;
     draw();
   });
 
-  window.openNumbers = function () {
+  // App tiles with live "from" prices
+  let amounts = {};
+  const popular = ['whatsapp', 'telegram', 'tiktok', 'instagram', 'facebook', 'google', 'twitter', 'discord', 'snapchat'];
+  const colours = ['#16a34a', '#0284c7', '#111827', '#c026d3', '#2563eb', '#7c3aed', '#ea580c'];
+  function drawApps() {
+    const q = $('vnSearch').value.trim().toLowerCase();
+    const rank = k => (popular.indexOf(k) + 1) || 99;
+    const keys = [...$('vnService').options].map(o => o.value)
+      .filter(k => serviceName(k).toLowerCase().includes(q))
+      .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+    $('vnApps').innerHTML = keys.slice(0, 12).map(k => `<button type="button" data-app="${safe(k)}" style="padding:.7rem .2rem;border-radius:16px;cursor:pointer;background:var(--card);color:var(--txt);border:2px solid ${k === $('vnService').value ? 'var(--primary)' : 'var(--bord)'};overflow:hidden">
+      <span style="display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-weight:700;background:${colours[k.charCodeAt(0) % colours.length]}">${safe(serviceName(k)[0])}</span>
+      <b style="display:block;font-size:.76rem;margin-top:.3rem">${safe(serviceName(k))}</b>
+      <small style="color:var(--mut)">${amounts[k] ? 'from ' + fmt(amounts[k]) : ''}</small></button>`).join('') || '<p>No app found.</p>';
+  }
+  async function loadPrices() {
+    const country = picked().country;
+    amounts = {};
+    const { data } = await client.functions.invoke('countries', { body: { country, prices: true } });
+    if (country !== picked().country || !data || data.error) return;
+    amounts = data;
+    drawApps();
+  }
+  $('vnSearch').oninput = drawApps;
+  $('vnApps').onclick = e => {
+    const tile = e.target.closest('[data-app]');
+    if (!tile) return;
+    $('vnService').value = tile.dataset.app;
+    drawApps();
+    showPrice();
+  };
+  $('vnUsa').onclick = () => openNumbers('usa');
+  $('vnGlobal').onclick = () => openNumbers('global');
+
+  window.openNumbers = function (which) {
     if (!CU || CU === 'admin') { go('login'); toast('Please login first.'); return; }
+    region = which === 'global' ? 'global' : 'usa';
+    $('vnTitle').textContent = region === 'usa' ? 'USA & Canada Numbers' : 'Global Numbers';
+    $('vnCountry').innerHTML = countryOptions();
+    for (const [id, on] of [['vnUsa', region === 'usa'], ['vnGlobal', region === 'global']]) {
+      $(id).style.cssText = on ? 'background:#0b1533;color:#fff' : '';
+    }
+    $('vnSearch').value = ''; amounts = {};
     orders = []; draw(); go('numbers'); loadServices(); refresh();
   };
 
   // Desktop sidebar link
   const sidebarDivider = document.querySelector('#dashboard .dash-sb .sb-div');
   if (sidebarDivider) sidebarDivider.insertAdjacentHTML('beforebegin',
-    `<div class="sb-i" onclick="openNumbers()"><span class="ic">${icon}</span> Virtual Numbers</div>`);
+    `<div class="sb-i" onclick="openNumbers('usa')"><span class="ic">${icon}</span> USA Numbers</div><div class="sb-i" onclick="openNumbers('global')"><span class="ic">${icon}</span> Global Numbers</div>`);
 
   // Dashboard quick action (this is the one phone users see)
   const quick = document.querySelector('#dhome .dgrid .panel:last-child > div:last-child');
   if (quick) quick.insertAdjacentHTML('beforeend',
-    '<button class="btn btn-ghost btn-full" onclick="openNumbers()" style="border-radius:8px">Virtual Numbers</button>');
+    '<button class="btn btn-ghost btn-full" onclick="openNumbers(\'usa\')" style="border-radius:8px">USA Numbers</button><button class="btn btn-ghost btn-full" onclick="openNumbers(\'global\')" style="border-radius:8px">Global Numbers</button>');
+
+  // Tidy the phone menu built by theme.js, after it has loaded
+  window.addEventListener('load', () => {
+    const drawer = document.getElementById('thDrawer');
+    if (!drawer) return;
+    const find = text => [...drawer.querySelectorAll('button')].filter(b => b.textContent.trim().toLowerCase() === text.toLowerCase());
+    const make = (text, action, after) => {
+      const b = document.createElement('button');
+      b.textContent = text;
+      b.onclick = e => { e.stopPropagation(); document.body.classList.remove('th-open'); action(); };
+      after.after(b);
+      return b;
+    };
+    const old = find('Virtual numbers')[0] || find('Store')[0];
+    if (!old) return;
+    const usa = make('USA Numbers', () => openNumbers('usa'), old);
+    let last = make('Global Numbers', () => openNumbers('global'), usa);
+    find('Virtual numbers').forEach(b => b.remove());
+    for (const [text, fn] of [['Gift Shop', 'openGifts'], ['Text to Speech', 'openTts'], ['Voice Cloning', 'openVoices']]) {
+      find(text).forEach(b => b.remove());
+      if (window[fn]) last = make(text, () => window[fn](), last);
+    }
+  });
 })();
