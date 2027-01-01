@@ -21,6 +21,7 @@
     <button class="btn btn-ghost btn-full" style="margin-top:1rem" id="vcBack">Back</button>
   </div>`;
   document.body.appendChild(page);
+  document.head.insertAdjacentHTML('beforeend', '<style>body:has(#voices.active) #main-nav,body:has(#gifts.active) #main-nav{display:none}</style>');
   let request = null;
   const admin = () => CU === 'admin';
 
@@ -74,14 +75,48 @@
   $('vcList').onclick = async e => {
     const { ok, no } = e.target.dataset;
     if (!ok && !no) return;
-    let voiceId = '';
-    if (ok) {
-      voiceId = (prompt('Only if the same person says the code: create a PRIVATE voice on fish.audio from the video, then paste its voice ID') || '').trim();
-      if (!voiceId) return;
-    } else if (!confirm('Reject and refund?')) return;
-    await run(client.rpc('voice_review', { p_id: Number(ok || no), p_voice_id: voiceId }));
-    list();
+    const button = e.target;
+    if (no) {
+      if (!confirm('Reject and refund?')) return;
+      await run(client.rpc('voice_review', { p_id: Number(no), p_voice_id: '' }));
+      return list();
+    }
+    if (!confirm('Did you watch both videos, and is it the same person saying the code?')) return;
+    button.disabled = true; button.textContent = 'Creating voice...';
+    try {
+      const row = await run(client.from('voice_requests').select('sample_path').eq('id', Number(ok)).single());
+      const video = await run(client.storage.from('voices').download(row.sample_path));
+      const form = new FormData();
+      form.append('id', ok);
+      form.append('audio', await toWav(video), 'sample.wav');
+      const { error } = await client.functions.invoke('clone', { body: form });
+      if (error) {
+        const detail = await error.context?.json?.().catch(() => null);
+        throw new Error(detail?.error || 'Could not create the voice');
+      }
+      toast('Voice ready. The customer can use it now.');
+      list();
+    } catch (err) {
+      toast(err.message || 'Could not read the audio in this video');
+      button.disabled = false; button.textContent = 'Approve';
+    }
   };
+
+  // Takes the sound out of the video: mono WAV, first 90 seconds
+  async function toWav(file) {
+    const context = new (window.AudioContext || window.webkitAudioContext)();
+    const audio = await context.decodeAudioData(await file.arrayBuffer());
+    context.close();
+    const samples = audio.getChannelData(0).subarray(0, audio.sampleRate * 90);
+    const view = new DataView(new ArrayBuffer(44 + samples.length * 2));
+    const text = (at, t) => [...t].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+    text(0, 'RIFF'); view.setUint32(4, 36 + samples.length * 2, true); text(8, 'WAVEfmt ');
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, audio.sampleRate, true); view.setUint32(28, audio.sampleRate * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true); text(36, 'data'); view.setUint32(40, samples.length * 2, true);
+    samples.forEach((v, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true));
+    return new Blob([view], { type: 'audio/wav' });
+  }
 
   window.openVoices = function () {
     if (!CU) { go('login'); toast('Please login first.'); return; }
