@@ -14,8 +14,7 @@
   const countryOptions = () => options(Object.fromEntries(Object.entries(countries).filter(([k]) => inRegion(k))
     .sort((x, y) => (y[0] === 'usa') - (x[0] === 'usa') || x[1].localeCompare(y[1]))));
   const picked = () => {
-    const [country, line] = $('vnCountry').value.split(':');
-    return { country, line: Number(line || 0), service: $('vnService').value };
+    return { country: $('vnCountry').value, service: $('vnService').value };
   };
   const serviceName = k => services[k] || k.charAt(0).toUpperCase() + k.slice(1);
   const safe = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -33,6 +32,7 @@
         <div class="fg"><label>Choose the app</label><input id="vnSearch" placeholder="Search apps"></div>
         <div id="vnApps" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:.8rem"></div>
         <select id="vnService" style="display:none">${options(services)}</select>
+        <div id="vnLines" style="margin-bottom:.8rem"></div>
         <button class="btn btn-primary btn-full" id="vnBuy" disabled>Checking price...</button>
         <p style="color:var(--mut2);font-size:.75rem;margin-top:.7rem">If no code arrives before the number expires, your money goes back to your wallet. Use only for lawful verification. Fraud or abuse leads to a ban.</p>
       </div>
@@ -52,17 +52,36 @@
     throw new Error(detail?.error || 'Could not connect. Try again.');
   }
 
+  let lines = [], chosen = '';
+  function drawLines() {
+    let n = 0;
+    $('vnLines').innerHTML = lines.map(l => {
+      const name = l.id === 'any' ? 'Any provider' : 'Line ' + (++n);
+      return `<button type="button" data-line="${safe(l.id)}" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:.75rem;margin-bottom:.4rem;border-radius:14px;cursor:pointer;background:var(--card);color:var(--txt);border:2px solid ${l.id === chosen ? 'var(--primary)' : 'var(--bord)'}">
+        <span><b>${l.id === chosen ? '● ' : '○ '}${name}</b><small style="display:block;color:var(--mut)">${l.rate ? 'Delivery rate ' + Math.round(l.rate) + '%' : 'Delivery rate not shown'}</small></span><b>${fmt(l.price)}</b></button>`;
+    }).join('');
+    const line = lines.find(l => l.id === chosen);
+    price = line ? line.price : 0;
+    buy.disabled = busy || !line;
+    buy.textContent = line ? 'Buy number for ' + fmt(price) : 'No numbers available right now';
+  }
   async function showPrice() {
     const n = ++asked;
-    price = 0; buy.disabled = true; buy.textContent = 'Checking price...';
+    lines = []; price = 0; $('vnLines').innerHTML = ''; buy.disabled = true; buy.textContent = 'Loading lines...';
     try {
-      const data = await api({ action: 'price', ...picked() });
+      const data = await api({ action: 'operators', ...picked() });
       if (n !== asked) return;
-      price = data.price; buy.disabled = busy; buy.textContent = 'Buy number for ' + fmt(price);
+      lines = data.operators;
+      chosen = lines[0]?.id || '';
+      drawLines();
     } catch (e) {
       if (n === asked) buy.textContent = e.message;
     }
   }
+  $('vnLines').onclick = e => {
+    const line = e.target.closest('[data-line]');
+    if (line && !busy) { chosen = line.dataset.line; drawLines(); }
+  };
 
   function draw() {
     $('vnOrders').innerHTML = orders.map(o => `
@@ -94,12 +113,12 @@
   }
 
   buy.onclick = () => {
-    const { country, line, service } = picked();
-    conf('Buy this number?', `${serviceName(service)}, ${countries[country]}${line ? ' Line ' + line : ''} for about ${fmt(price)} from your wallet.`, async () => {
+    const { country, service } = picked(), operator = chosen;
+    conf('Buy this number?', `${serviceName(service)}, ${countries[country]} for about ${fmt(price)} from your wallet.`, async () => {
       if (busy) return;
       busy = true; buy.disabled = true; buy.textContent = 'Getting your number...';
       try {
-        const { order } = await api({ action: 'buy', country, line, service });
+        const { order } = await api({ action: 'buy', country, service, operator });
         toast('Number ready. Charged ' + fmt(order.price));
       } catch (e) { toast(e.message); }
       busy = false;
