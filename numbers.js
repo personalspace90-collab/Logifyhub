@@ -10,10 +10,9 @@
   // 'usa' shows United States and Canada; 'global' shows everything else
   let region = 'usa';
   const inRegion = k => (k === 'usa' || k === 'canada') === (region === 'usa');
-  // United States appears as two lines
+  // United States is listed first, then Canada
   const countryOptions = () => options(Object.fromEntries(Object.entries(countries).filter(([k]) => inRegion(k))
-    .sort((x, y) => (y[0] === 'usa') - (x[0] === 'usa') || x[1].localeCompare(y[1]))
-    .flatMap(([k, t]) => k === 'usa' ? [['usa:1', t + ' Line 1'], ['usa:2', t + ' Line 2']] : [[k, t]])));
+    .sort((x, y) => (y[0] === 'usa') - (x[0] === 'usa') || x[1].localeCompare(y[1]))));
   const picked = () => {
     const [country, line] = $('vnCountry').value.split(':');
     return { country, line: Number(line || 0), service: $('vnService').value };
