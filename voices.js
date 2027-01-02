@@ -42,35 +42,11 @@
     $('vcList').innerHTML = html.join('') || '<p>No requests.</p>';
   }
 
-  async function start() {
-    $('vcForm').style.display = admin() ? 'none' : '';
-    if (!admin()) {
-      request = await run(client.rpc('voice_start'));
-      $('vcPhrase').textContent = `“I agree to let Logify Hub copy my voice. My code is ${request.code}.”`;
-    }
-    list();
+  function start() {
+    $('vcForm').innerHTML = '<p style="text-align:center;font-weight:700">Coming soon</p>';
+    $('vcList').closest('.panel').style.display = admin() ? '' : 'none';
+    if (admin()) list();
   }
-
-  $('vcSend').onclick = () => {
-    const name = $('vcName').value.trim(), sample = $('vcSample').files[0], consent = $('vcConsent').files[0];
-    if (!request || name.length < 2 || !sample || !consent) return toast('Add a name and both videos.');
-    conf('Send this voice?', '₦500 from your wallet. I confirm the voice owner agrees.', async () => {
-      $('vcSend').disabled = true; $('vcSend').textContent = 'Uploading...';
-      try {
-        const put = async (file, label) => {
-          const path = `${CU.id}/${request.id}-${label}.${file.name.split('.').pop().toLowerCase()}`;
-          await run(client.storage.from('voices').upload(path, file));
-          return path;
-        };
-        const p_sample = await put(sample, 'voice' + Date.now()), p_consent = await put(consent, 'consent' + Date.now());
-        await run(client.rpc('voice_submit', { p_id: request.id, p_name: name, p_sample, p_consent }));
-        toast('Sent for review.');
-        $('vcName').value = $('vcSample').value = $('vcConsent').value = '';
-        loadWallet(); await start();
-      } catch (e) { console.error(e); }
-      $('vcSend').disabled = false; $('vcSend').textContent = 'Send for review (₦500)';
-    });
-  };
 
   $('vcList').onclick = async e => {
     const { ok, no } = e.target.dataset;
