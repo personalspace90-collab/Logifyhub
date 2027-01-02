@@ -53,6 +53,8 @@
   window.openTts = async function () {
     if (!CU || CU === 'admin') { go('login'); toast('Please login first.'); return; }
     go('tts');
+    page.querySelector('.panel').innerHTML = '<p style="text-align:center;font-weight:700">Coming soon</p>';
+    return;
     try {
       info = await api({ action: 'info' });
       $('ttsVoice').innerHTML = '<option value="">Standard voice</option>' + info.voices.map(v => `<option value="${safe(v.id)}">${safe(v.name)}</option>`).join('');
